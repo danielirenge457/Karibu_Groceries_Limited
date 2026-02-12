@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Procurement Hub &amp; Restock Alerts | KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-4">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary font-bold">potted_plant</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">KGL Groceries LTD</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center px-8">
+<div class="relative w-full max-w-md">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none bg-slate-100 dark:bg-slate-800 rounded-lg text-sm placeholder-slate-500 focus:ring-2 focus:ring-primary/50 focus:bg-white dark:focus:bg-slate-700 transition-all" placeholder="Search SKU, branches, or procurement items..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="Dashboard.html">Dashboard</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="ProcurementRecording.html">Procurement</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="dealers.html">Dealers</a>
+</nav>
+<button class="relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+</span>
+</button>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-tight">Procurement Hub Management</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Global unified inventory control and restocking intelligence.</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-slate-950 font-bold py-3 px-6 rounded-lg transition-all shadow-lg shadow-primary/20" onclick="document.getElementById('procurement-wizard').classList.remove('hidden')">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Add New Stock</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Low Stock Alert</span>
+<span class="material-symbols-outlined text-red-500">priority_high</span>
+</div>
+<div class="text-2xl font-black text-slate-900 dark:text-white">12 Items</div>
+<div class="mt-2 text-xs text-red-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> 4 since yesterday
+            </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Recent Procurement</span>
+<span class="material-symbols-outlined text-blue-500">local_shipping</span>
+</div>
+<div class="text-2xl font-black text-slate-900 dark:text-white">45 Orders</div>
+<div class="mt-2 text-xs text-slate-500 font-medium">Last 7 days activity</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Total Inventory Value</span>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="text-2xl font-black text-slate-900 dark:text-white">$1.2M</div>
+<div class="mt-2 text-xs text-emerald-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_upward</span> +12% YoY
+            </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Branch Distribution</span>
+<span class="material-symbols-outlined text-orange-400">hub</span>
+</div>
+<div class="text-2xl font-black text-slate-900 dark:text-white">18 Branches</div>
+<div class="mt-2 text-xs text-slate-500 font-medium">Active across 4 regions</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden mb-12">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
+<h3 class="text-slate-900 dark:text-white font-bold">Stock Status Overview</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">Category</th>
+<th class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">Current Level</th>
+<th class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">Health</th>
+<th class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">Branches Active</th>
+<th class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Maize" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiNYARI7RW8EBjSI_RadkxCgiiwQMl4qM-Auygt1iYGJJcmYiDfgKuX_hGM4pPm_pNErNK-0Wd3jJ7K7eWt1mcRhucYqLp4aKjH9s4jdT3cWr7S_OxRjjvjs8t6bXqGICY-DM_QSlpJ1FzzVBWlV-56YmhEKRf2L86B25Ig6x2BlAM8habtavNfCkVU8_mtmGa_EnKnlMH9Vkn6e75T8pO3HGvI6dS7NAbajAtaWJFpXHkGjbG9BvCg6xisLGJ3qxkEHFjz-ynstY"/>
+<span class="font-bold text-slate-900 dark:text-white">Maize</span>
+</div>
+</td>
+<td class="px-6 py-4">12,400 Bags</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</td>
+<td class="px-6 py-4">12 / 18</td>
+<td class="px-6 py-4"><button class="text-primary font-bold hover:underline">Restock</button></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Rice" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3SKTURoUj_SHHDn5Od4gf-tq-raS5hYZaPJMlumzIGza78-Fh_UPUEVC-bPz0c-GvHi-vY_GjmlA1Tnda65dhJDBG2_ZGZLlU6AkJuTjin9LBI75nuENHR36RYuA0O5NPHwGw6hkxEfv96Lqv4qfRP65DRvTSGij4XCwzqrsrdx2pE0eT-aRSqq20fsbzKttZHNVC4fg9iMIRAuqRJTlO-T8O7n497-IOW5awmtZgGeIjbcfWRJ1WJiDyV_qOgWrjs_3iXvmvYdU"/>
+<span class="font-bold text-slate-900 dark:text-white">Rice</span>
+</div>
+</td>
+<td class="px-6 py-4">8,200 Bags</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-orange-400 h-2 rounded-full" style="width: 45%"></div>
+</div>
+</td>
+<td class="px-6 py-4">15 / 18</td>
+<td class="px-6 py-4"><button class="text-primary font-bold hover:underline">Restock</button></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Tubers" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATe8KZFkYeCB2IzcpZ-FTow871uxwmB8Q6sginu3M217dLczbmYNTrrtSxfx4ngQgENS4TOZFMKona6meMrlThtE2Ti_QHlTxlWxDgIeLrHi8l1S-tQ3nNRm9DWAPTJcd3AKLg6XA4FV9gyD2GqSmHp66S8P_5d23n2bgzQBNstj_UhG9UhJplVnjUGSQ1a7u7o6TpVQNwaWwznQAYdGhU4Cpb3AWj8ravzg0UbQSV7qodEo1L1YZyzxIWNZxzPIDgfcGE08rF07s"/>
+<span class="font-bold text-slate-900 dark:text-white">Tubers</span>
+</div>
+</td>
+<td class="px-6 py-4">3,500 Units</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-red-500 h-2 rounded-full" style="width: 20%"></div>
+</div>
+</td>
+<td class="px-6 py-4">8 / 18</td>
+<td class="px-6 py-4"><button class="text-primary font-bold hover:underline">Restock</button></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Beans" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxfUFRcyfHMcu2EsLvZaObR8IK65ARo3azISniMFS37H_cUJsJpDLbop1VFwIIaVRuiqKjCyj5G_cELXCBkQ6mlh2MB7i4s7OzkIPFx3FS_9gjS2v8EH89ergKNE6SWXeR9WMkohmiuLml8FQXipw2tCm9ZE0TqmaIs__QAc32XdN1fQkqU3ZIGIc-4m6SN_egyfPzRd1tzghpoc82-JbA7yt8s4ODSQAw2kQiTQYCxpxbEvooZ5P1Yf4bnT6LR6q7minFaJKbXMA">
+<span class="font-bold text-slate-900 dark:text-white">Beans</span>
+</div>
+</td>
+<td class="px-6 py-4">5,900 Bags</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 70%"></div>
+</div>
+</td>
+<td class="px-6 py-4">10 / 18</td>
+<td class="px-6 py-4"><button class="text-primary font-bold hover:underline">Restock</button></td>
+</tr>
+<td class="px-6 py-4">4,100 Bags</td>
+<td class="px-6 py-4">
+<div class="w-24 bg-slate-100 dark:bg-slate-800 rounded-full h-2">
+<div class="bg-orange-400 h-2 rounded-full" style="width: 55%"></div>
+</div>
+</td>
+<td class="px-6 py-4">18 / 18</td>
+<td class="px-6 py-4"><button class="text-primary font-bold hover:underline">Restock</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm hidden" id="procurement-wizard">
+<div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h2 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Unified Procurement Wizard</h2>
+<p class="text-sm text-slate-500">Step 1 of 4: Select Commodity Category</p>
+</div>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-400 transition-colors" onclick="document.getElementById('procurement-wizard').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800">
+<div class="bg-primary h-full w-1/4 transition-all duration-500"></div>
+</div>
+<div class="overflow-y-auto p-8 space-y-12">
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="bg-primary text-slate-950 w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                    Select Product Category
+                </h3>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border-2 border-primary bg-primary/5">
+<img alt="Maize" class="w-16 h-16 rounded-lg object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUuqGPia65i1Wlo7rUwLbdC4b96nTwdlyRJCG275_1a435gYKvEzIgb9tZb8gACuMbDt3elw-oBxIDmYoFOZbzM1U3RW-XkNMVCziUfxMPi1SehfK-AJdfdDNQxhP81PiUiI31QGEYIBXFL8qOtU8hZuxf9bUx62OCVDun3hrm1WucUsz0t5giYLiod9t48TPWPSxgBqmNOaVglFnZhDP_1tzbdHrSDy_oApuVc8YWkC8ueSXiTnbi0FjlxGYpBgmWAdjgfvSpxOY"/>
+<span class="font-bold text-sm">Maize</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<img alt="Rice" class="w-16 h-16 rounded-lg object-cover grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1ccXIAnecZBVx9drWJA4s4kn_bElKiUE1nOGwifaxpgQIer-QdRbFgY-2YCDvUVbcKA9-6oYAYDqdMVEXl6YyVmI5YdkYiyF_lk_4L19_98XdIANW8RgvDVaPDpLk0AXqC_PJ71h_D-2U_qZ9ZsMQPax11r4skdly8RuczlMu7vSzN3QV3vZwsl9UHsN7JnLOtcF8C5vVkeDkWrn-eS6vf1bi6kKf3pFJluywbdF-v4xju2Iqj1lUYwlcyBm2It2FISfRT470JvI"/>
+<span class="font-bold text-sm">Rice</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<img alt="Tubers" class="w-16 h-16 rounded-lg object-cover grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUW348W1AQULMC4GCYwTFbUsZV08rhlOMiukvm2g8ZyYYmY_dLxFmpnRbAnuoD1pQAlWzIGVW3oZkEuUxb-EO3vK8nVt4AzJHUST_8XJ0al_6ngWI-CWhm8Fv31J3WffOku_6AsMzJ4g4efaXnygXPVHfFj-IKHkEmJ-RMWeVwYp_1PNZY53vFNlCn-3rkfRDdMe-9HK6NN5KmLDaCVsZr4YGT4CVO1VfPTuTFvy5D0tVys_QA9Vp8vIh5X3FTHbHgxbG8o5nLpkw"/>
+<span class="font-bold text-sm">Tubers</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<img alt="Beans" class="w-16 h-16 rounded-lg object-cover grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9QeCsbdeXD5eLm8_CuTOqExsfiIRJJ8PeaJO1DaN3zPXmgfDGzC8EikRsOWN4lXoosn5LqXEzssELCMjtJz-G2dKXxPzDJOGUZlHFIzioEVnmSrtvQAplNQP6OdL3xWjk-5bV4QYQ4DQU-LUV-gmnqqg_sqUKh6qJD_jeajPEcSg0lHL8kIZrq9dy6m6SCop6H2AFWujG0kgAJxtPqBaqTiRlUX7dvwQCUedakY5sc79Vv1EQ6aMsYSlfWKmXkxu8_qvGU0BGp9A"/>
+<span class="font-bold text-sm">Beans</span>
+</button>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                        Select Distribution Branch
+                    </h3>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-sm">search</span>
+<input class="w-full pl-9 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg" placeholder="Search branch..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-60 overflow-y-auto pr-2 scrollbar-hide">
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Kampala Central</span>
+<span class="text-[10px] text-slate-500">Uganda HQ</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Lagos Port</span>
+<span class="text-[10px] text-slate-500">Nigeria</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-primary/50 bg-primary/5 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Goma North</span>
+<span class="text-[10px] text-slate-500">DRC</span>
+<button class="w-full py-1.5 bg-primary text-slate-950 text-[10px] font-black rounded uppercase">Selected</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Accra Hub</span>
+<span class="text-[10px] text-slate-500">Ghana</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Nairobi East</span>
+<span class="text-[10px] text-slate-500">Kenya</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Lusaka Depot</span>
+<span class="text-[10px] text-slate-500">Zambia</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Harare Central</span>
+<span class="text-[10px] text-slate-500">Zimbabwe</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg flex flex-col gap-2">
+<span class="font-bold text-sm">Kigali Express</span>
+<span class="text-[10px] text-slate-500">Rwanda</span>
+<button class="w-full py-1.5 bg-primary/10 text-primary text-[10px] font-black rounded hover:bg-primary hover:text-slate-950 transition-all uppercase">Select</button>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                    Define Batch Size
+                </h3>
+<div class="max-w-xs">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Number of Distinct Products</label>
+<div class="flex items-center gap-2">
+<input class="w-24 px-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary" max="50" min="1" type="number" value="1">
+<span class="text-sm text-slate-500 italic">Individual product entry forms will be generated below.</span>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
+                    Product Specifications
+                </h3>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2">
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Product Name</label>
+<input class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg" placeholder="e.g. Premium White Maize Bulk" type="text">
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Auto-Generated ID</label>
+<input class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 font-mono text-xs" readonly="" type="text" value="SKU-2023-MZ001"/>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Unit Price ($)</label>
+<input class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Quantity (Bags)</label>
+<input class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg" type="number">
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Grade/Quality</label>
+<select class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+<option>Grade A (Premium)</option>
+<option>Grade B (Standard)</option>
+<option>Grade C (Bulk)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Image Upload</label>
+<label class="flex items-center justify-center w-full px-4 py-2.5 bg-primary/10 border border-dashed border-primary text-primary text-xs font-bold rounded-lg cursor-pointer hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm mr-2">upload</span> choose file
+                                <input class="hidden" type="file">
+</label>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1.5 tracking-wider">Additional Notes</label>
+<textarea class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg" placeholder="Enter storage requirements or supplier specifics..." rows="3"></textarea>
+</div>
+</div>
+</section>
+</div>
+<div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex justify-between items-center">
+<button class="px-6 py-2.5 text-slate-500 font-bold hover:text-slate-900 transition-colors uppercase text-sm">Save as Draft</button>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 border border-slate-200 dark:border-slate-700 font-bold rounded-lg text-sm uppercase" onclick="document.getElementById('procurement-wizard').classList.add('hidden')">Cancel</button>
+<button class="px-8 py-2.5 bg-primary text-slate-950 font-black rounded-lg shadow-lg shadow-primary/20 hover:opacity-90 transition-all uppercase text-sm">Submit Requisition</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

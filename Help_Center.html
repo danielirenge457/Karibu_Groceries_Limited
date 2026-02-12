@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KGL Groceries Help Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d1b12] dark:text-[#f8fcf9] min-h-screen">
+<div class="relative flex w-full flex-col overflow-x-hidden border-b border-[#cfe7d7] dark:border-[#1d3a25] bg-white dark:bg-background-dark">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-6 md:px-40 flex flex-1 justify-center py-4">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap px-4 md:px-10 py-3">
+<div class="flex items-center gap-4 text-[#0d1b12] dark:text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">KGL Support Hub</h2>
+</div>
+</header>
+</div>
+</div>
+</div>
+</div>
+<main class="layout-container flex h-full grow flex-col">
+<div class="px-6 md:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<div class="@container mb-8">
+<div class="@[480px]:p-0">
+<div class="flex min-h-[380px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 rounded-xl items-center justify-center p-6" data-alt="Green and white abstract gradient background" style='background-image: linear-gradient(rgba(19, 236, 91, 0.15), rgba(16, 34, 22, 0.8)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDziXXzh8lyHRAqz4P9ro2rGZh2M8yQ65Q_57Q4mw3fnKYbi28qwixeCG24GQXUiFfYKoZkJBkNHT72oXWCdmetUXf-2oK-um0kauOz6e7WjfVp3eZsP3sRvyKYMiGfboM3Ut1XZMC3nbgRwOxawKNbKkoWAbKom6z91UzLyjqOjsw-prIbLG5guynuTEdYGrMhswUqJ0m3sc49YzwYhyvV5323xUHkhi_ZU0l5OMK8xueXe8k0InQmf3yTPX7F3Uvu5ZUMwT7Ew8E");'>
+<div class="flex flex-col gap-3 text-center">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl">
+                                How can we help you today?
+                            </h1>
+<p class="text-gray-200 text-sm md:text-lg font-normal max-w-2xl">
+                                Search our knowledge base for FAQs, guides, and technical support articles specifically for KGL staff and partners.
+                            </p>
+</div>
+<label class="flex flex-col min-w-40 h-14 w-full max-w-[560px] @[480px]:h-16 shadow-2xl">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4c9a66] flex border border-[#cfe7d7] dark:border-gray-700 bg-white dark:bg-background-dark items-center justify-center pl-[20px] rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#0d1b12] dark:text-white focus:outline-0 focus:ring-0 border border-[#cfe7d7] dark:border-gray-700 bg-white dark:bg-background-dark h-full placeholder:text-gray-400 px-[15px] border-r-0 border-l-0 text-base font-normal" placeholder="Search for 'Password reset', 'API key', 'Order tracking'..." value=""/>
+<div class="flex items-center justify-center rounded-r-lg border-l-0 border border-[#cfe7d7] dark:border-gray-700 bg-white dark:bg-background-dark pr-[8px]">
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 @[480px]:h-12 bg-primary text-[#0d1b12] text-sm font-bold tracking-[0.015em] hover:scale-[1.02] transition-transform">
+                                        Search
+                                    </button>
+</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="px-4 py-2 flex items-center gap-2 text-xs font-medium text-gray-500 uppercase tracking-wider">
+<a class="hover:text-primary" href="Help_Center.html">KGL Groceries</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-[#0d1b12] dark:text-white">Help Center</span>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8">Browse by Category</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+<div class="flex flex-1 gap-4 rounded-xl border border-[#cfe7d7] dark:border-gray-800 bg-white dark:bg-[#152a1c] p-5 flex-col hover:border-primary transition-colors cursor-pointer group shadow-sm">
+<div class="text-primary bg-primary/10 size-12 flex items-center justify-center rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Getting Started</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-relaxed">Staff onboarding, basic navigation, and account configuration</p>
+</div>
+</div>
+<div class="flex flex-1 gap-4 rounded-xl border border-[#cfe7d7] dark:border-gray-800 bg-white dark:bg-[#152a1c] p-5 flex-col hover:border-primary transition-colors cursor-pointer group shadow-sm">
+<div class="text-primary bg-primary/10 size-12 flex items-center justify-center rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">settings_suggest</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Troubleshooting</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-relaxed">Fixing common app errors, sync issues, and login problems</p>
+</div>
+</div>
+<div class="flex flex-1 gap-4 rounded-xl border border-[#cfe7d7] dark:border-gray-800 bg-white dark:bg-[#152a1c] p-5 flex-col hover:border-primary transition-colors cursor-pointer group shadow-sm">
+<div class="text-primary bg-primary/10 size-12 flex items-center justify-center rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Managing Orders</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-relaxed">Order fulfillment, batching, real-time tracking, and returns</p>
+</div>
+</div>
+<div class="flex flex-1 gap-4 rounded-xl border border-[#cfe7d7] dark:border-gray-800 bg-white dark:bg-[#152a1c] p-5 flex-col hover:border-primary transition-colors cursor-pointer group shadow-sm">
+<div class="text-primary bg-primary/10 size-12 flex items-center justify-center rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight">Partner Portal</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-relaxed">Supplier dashboards, catalog updates, and payment status</p>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-12 bg-white dark:bg-[#152a1c] rounded-xl border border-[#cfe7d7] dark:border-gray-800 shadow-sm overflow-hidden">
+<h2 class="text-[#0d1b12] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] px-6 py-5 border-b border-[#cfe7d7] dark:border-gray-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+                    Top-Requested Help Topics
+                </h2>
+<div class="flex flex-col divide-y divide-[#cfe7d7] dark:divide-gray-800">
+<a class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-background-dark/30 transition-colors group" href="#">
+<span class="text-gray-700 dark:text-gray-300 font-medium group-hover:text-primary">How to reset your corporate KGL portal password?</span>
+<span class="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+</a>
+<a class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-background-dark/30 transition-colors group" href="#">
+<span class="text-gray-700 dark:text-gray-300 font-medium group-hover:text-primary">Connecting a new handheld scanner to the inventory app</span>
+<span class="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+</a>
+<a class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-background-dark/30 transition-colors group" href="#">
+<span class="text-gray-700 dark:text-gray-300 font-medium group-hover:text-primary">Bulk-uploading SKU data for supplier catalogs</span>
+<span class="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+</a>
+<a class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-background-dark/30 transition-colors group" href="#">
+<span class="text-gray-700 dark:text-gray-300 font-medium group-hover:text-primary">What to do if a customer delivery is marked as 'undeliverable'?</span>
+<span class="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+</a>
+<a class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-background-dark/30 transition-colors group" href="#">
+<span class="text-gray-700 dark:text-gray-300 font-medium group-hover:text-primary">Internal reimbursement guidelines for field staff</span>
+<span class="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+</a>
+</div>
+<div class="p-6 bg-gray-50 dark:bg-[#0d1b12] text-center">
+<a class="text-sm font-bold text-primary hover:underline" href="#">View all 150+ articles</a>
+</div>
+</div>
+<div class="mb-12" id="contact-us">
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em] px-4 pb-6">Contact Us</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+<div class="md:col-span-2 bg-white dark:bg-[#152a1c] p-8 rounded-xl border border-[#cfe7d7] dark:border-gray-800 shadow-sm">
+<form class="flex flex-col gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#0d1b12] dark:text-gray-300">Full Name</label>
+<input class="form-input rounded-lg border-[#cfe7d7] dark:border-gray-700 dark:bg-background-dark focus:ring-primary focus:border-primary text-sm" placeholder="Enter your full name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#0d1b12] dark:text-gray-300">Email Address</label>
+<input class="form-input rounded-lg border-[#cfe7d7] dark:border-gray-700 dark:bg-background-dark focus:ring-primary focus:border-primary text-sm" placeholder="staff@kgl-groceries.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#0d1b12] dark:text-gray-300">Subject</label>
+<input class="form-input rounded-lg border-[#cfe7d7] dark:border-gray-700 dark:bg-background-dark focus:ring-primary focus:border-primary text-sm" placeholder="How can we help?" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-[#0d1b12] dark:text-gray-300">Message / Inquiry</label>
+<textarea class="form-textarea rounded-lg border-[#cfe7d7] dark:border-gray-700 dark:bg-background-dark focus:ring-primary focus:border-primary text-sm resize-none" placeholder="Provide as much detail as possible..." rows="6"></textarea>
+</div>
+<button class="w-full sm:w-max px-10 py-3 bg-primary text-[#0d1b12] font-bold rounded-lg hover:opacity-90 transition-opacity shadow-sm" type="submit">
+                                Send Message
+                            </button>
+</form>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#cfe7d7] dark:border-gray-800 shadow-sm">
+<h3 class="text-lg font-bold text-[#0d1b12] dark:text-white mb-4">Direct Outreach</h3>
+<div class="flex flex-col gap-5">
+<div class="flex items-start gap-4">
+<div class="text-primary bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Email Support</p>
+<p class="text-sm font-medium text-[#0d1b12] dark:text-gray-200">support@kgl-groceries.com</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="text-primary bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Corporate Hotline</p>
+<p class="text-sm font-medium text-[#0d1b12] dark:text-gray-200">+256 771421290</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="text-primary bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Available Hours</p>
+<p class="text-sm font-medium text-[#0d1b12] dark:text-gray-200">Mon - Fri, 8am - 8pm EST</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/5 p-6 rounded-xl border border-primary/20">
+<h4 class="font-bold text-[#0d1b12] dark:text-white text-sm mb-2">Internal Service Status</h4>
+<div class="flex items-center gap-2">
+<div class="size-2 bg-primary rounded-full animate-pulse"></div>
+<span class="text-sm text-gray-600 dark:text-gray-400">All systems operational</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-6 p-8 bg-primary/10 dark:bg-primary/5 border border-primary/20 rounded-xl items-center text-center md:text-left mb-20">
+<div class="flex-1">
+<h3 class="text-[#0d1b12] dark:text-white text-xl font-bold mb-2">Still can't find what you're looking for?</h3>
+<p class="text-gray-600 dark:text-gray-400">Our support team is ready to assist you with any technical or administrative inquiries.</p>
+</div>
+<div class="flex gap-4">
+<a class="px-6 py-3 bg-primary text-[#0d1b12] font-bold rounded-lg hover:opacity-90 transition-opacity" href="#contact-us">Contact Support</a>
+<button class="px-6 py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors">Call Hotline</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed bottom-6 right-6 size-14 bg-primary text-[#0d1b12] rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+<span class="absolute top-0 right-0 size-4 bg-red-500 border-2 border-white dark:border-background-dark rounded-full"></span>
+</button>
+<footer class="w-full py-12 px-6 md:px-40 bg-white dark:bg-background-dark border-t border-[#cfe7d7] dark:border-gray-800">
+<div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-bold text-[#0d1b12] dark:text-white">KGL Groceries LTD</span>
+</div>
+<p class="text-xs text-gray-500">© 2024 KGL Groceries LTD. Internal Support System.</p>
+</div>
+<div class="flex gap-8 text-sm text-gray-500 font-medium">
+<a class="hover:text-primary" href="privacy.html">Privacy Policy</a>
+<a class="hover:text-primary" href="index.html">Log In</a>
+<a class="hover:text-primary" href="AboutUs.html">About Us</a>
+</div>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body>
+</html>

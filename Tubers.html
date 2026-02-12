@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Tuber Inventory - KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d452",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 px-6 lg:px-10 py-3">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">KGL Groceries LTD</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="/Sales.html">Sale Agent</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 dark:bg-zinc-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/50" placeholder="Search inventory..." type="text">
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-6 lg:px-10 py-8">
+<!-- Page Heading -->
+<nav class="flex flex-wrap gap-2 mb-4">
+<a class="text-[#4c9a66] text-sm font-medium hover:underline" href="/Agent_Sales_Terminal.html">Sales Terminal</a>
+<span class="text-[#4c9a66] text-sm font-medium">/</span>
+<span class="text-[#0d1b12] dark:text-white text-sm font-bold">Tubers Varieties</span>
+</nav>
+<h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight mb-2">Tuber Inventory Management</h1>
+</div>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+<!-- Cassava -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Fresh raw cassava roots" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhNxUDIqdqL0tt_9JeJFijJ1PrI_7GgMVhwCXGVwwlwoB76AEd_k9FRx41yCYtxArbbN2i3odVX6ZEtAxukkRwk7p-yG__4OItT9HTPKO5Wm-G4bdyUI2MniHnUkpL2uNXj-wBDFgrsBJKGnkW8JszC7vEVxy3GpzJ73KlRYy9VBCKnTbn7ccanNaEUCA_P4jssfDA1es0LWaGzcrPihYqpNDxT_4u8lXVr0f3A9tYbZBAl3CM8P2NoFYsI8gzFui-DjqqAth_nOs');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Fresh</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Cassava</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">4.5 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$1,200 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Sweet Potato -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sweet potatoes in organic basket" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcqgQXttxZ5-82yMj2ETUBx1HB4lS6WQytRpPRva8K79uMxcBaANnG95nkODQJd2vnnUljGkwWph0AUkvP9vYTLHmJ5QE-pl4Ex5QViW8h3Osi80we0__lLuG5GcKfg_qfc7Pn6CgGcPuq8v1CuPLKQiFaOFv4iJdfgnOYEb0t3IETQzkLisGIS1awWnOqDLnGhR73WsOLnZSDObKg-Z2V5Oro4PZp3cbDVc_JXUjGBwYiIZeXeKret6wl8XsWBxeRz9HpM8dyseI');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Stable</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Sweet Potato</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">3.2 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$950 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Irish Potato -->
+<div class="bg-white dark:bg-zinc-900 border-2 border-amber-400 dark:border-amber-600 rounded-xl overflow-hidden shadow-lg shadow-amber-400/10 transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Irish potatoes in storage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDSTxmj8WKyd-NLzM4sroLqYddPCb5F4Hnl3cNqcGqReeeyZ57nQ0rs8mLPOqak8WUnhLRJdFkgl8QznTHyfrPKWezCVCfZAlm5ltfn5uALOIEIu2pXCFPVMbyJmA2xYaqxi24pMQKZmpNLvk0x4yBU5o9MJCZnw_l_BGMTtFF6OV7oAnAXm0bw971vr2NysI-EG4S1T0myRGgir_C4FLRKxnnrsPDPW6bDFo6nW3pV5BfjVpyjvjUxh9IA9PezVonUjuNc8rek-g');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-amber-500 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Expiring Soon</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Irish Potato</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-amber-600 dark:text-amber-400">8.1 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$600 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold rounded hover:bg-amber-100 transition-all">PRIORITIZE SALES</button>
+</div>
+</div>
+</div>
+<!-- Yam -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Large brown yams" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBxBvkegdkiRij5Gvhd9pkxfGRLNs1CIhEdHaKrbnCZdHhcqAF5o4DnC26t4P43-pT5NTHGDEQSC-J49YzeokF4Jhz5adSyypmgxzoLsMlN0yadON2TpEZdD89S0mmQzs8fgr_SiMd-eAIY03KTvCs2BsQDCARzHkU8EezgbRFc2IYLzeNzKASmNO-e5_qHyMkMP4sxPrkSxKWHFmmZLv8AQn9bf7XpTbFm45aRh308oNZUfWj7r2Gum9lawtXh8dW-TpPsnVlSw80');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Fresh</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Yam</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">5.0 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$1,500 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Arrowroot -->
+<div class="bg-white dark:bg-zinc-900 border-2 border-red-400 dark:border-red-600 rounded-xl overflow-hidden shadow-lg shadow-red-400/10 transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Arrowroot tubers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjHw-VjFQE57xvqXmqLTSlLDwrO2hTmXpfarD2IGj6OE-3_BUqTtwi9jH9mIhvow2o_W3zEfhbe2K9nNJfnBKmW1Fb6bM6bQmQMhquKomPIKdyZizhXQ9yCezC4G17O8HcWK8iSkXdW_TPQWR8HxJfbOaff86xN9sRDOKktBLifIKJa5s_rjyXpML2xh9KQXIW8wPdaZEDKGzD7IFFgfPHlaaPYLEGdSfvYf_e-fmVkwEXTvTNQV0j4ehnVeqxf8hfv4dw5WSUtsY');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-red-500 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Low Stock</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Arrowroot</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-red-600 dark:text-red-400">1.2 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$2,100 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold rounded hover:bg-red-100 transition-all">ORDER STOCK</button>
+</div>
+</div>
+</div>
+<!-- Taro -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Hairy taro roots" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOOp7fAxBIl8SIzTym_hjQ-h8Zc0eJkbRQyf5wY_b0PAJ5cJwYMcmLgsnvDwMCpGHtY5ym6Ic8YgI-1VXY-DacWkvCUPo11J2HIu3igbScBpfKMiAD7zAtYh9IEk3gKVIhlYNenWY2E8uqK-aPxqU0xPhxySngfvm7B6TPg63O0R-VXwlpwBf18E8byqAp3_zedoGvcwIbamhtegSTi0uSLqkIO-d6mf2Ea_sMRkPflkSLZLQoTyf_n7OtdRsbmv9-GnLjTu-QX4w');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Stable</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Taro</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">2.8 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$1,100 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Beetroot -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Purple beetroots with greens" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCowR7GwzQmnSU2962gvAKFwpLR2eU838roKhragYpMba40FCHH2D3CeFJj7OjDHRRm5Up_7nWODHLyfXN_KBqP6l7zDQQ-vY7Jna4EQqCzqPKwRl6XwoajKyCdp6tIkhU5SsTaVIdPfTA-veIjSY7jTsw5JOhqCBGIE0slEJ5Q9LiDJsJdKITT6kl_AEyakYfyoXH4KcFeoUWtqAWrLIltyrMHNQb1CEdyR3QMZa1s1MRNSY0YZLw7DofzPzyGu0NTAZUmvsuPwB8');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Fresh</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Beetroot</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">1.5 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$850 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Carrot -->
+<div class="bg-white dark:bg-zinc-900 border-2 border-red-500 dark:border-red-600 rounded-xl overflow-hidden shadow-lg shadow-red-500/10 transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Bundles of fresh carrots" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVjYCwZpVXB8g8d46_3oyOjmKjGO3RZ3kxfzIGPp8yzAyYMtU-8Qecdn5_peisOiG99vgZGQKCZeCV_WS1VUdIMLiT5lf9GyjOm49taSUksHEF_IT7MzyanvhD_uXg6Md98w3i_YZe9TBRHlWIOZhN5sfmlRtgVttQq4k7eKna6EipU5hEmDOfmtKjMq1x7r4fH-jHhIzN_oBO2fCY9TtrpGqMlqTZ0-J6PxCdrq6QMY2dfw1Vz4ppAptUCyP48bIGgpoe3tpdqkk');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-red-600 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Critical</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Carrot</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-red-600 dark:text-red-400">6.4 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$500 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button type="button" class="w-full py-2 bg-red-600 text-white text-xs font-bold rounded hover:brightness-110 transition-all">EMERGENCY REFILL</button>
+</div>
+</div>
+</div>
+<!-- Parsnip -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="White parsnip roots" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC47VJYlvQOxGXNC2Z3TuYdfKhFZ_S5tQOPceS34fVT6DmO3CxpL69BJAh5m81AYrzJEFM99cexsHZGn-Clxp91YBLcBev1zK_SMRjB76yfYuo9CLpdk0pIzemnO33WSRh23haQtW8FIxxsPMe9swKiIv-9WK1aAiiq_s4X3HAiwCpvsu1OZpKYsf220u1xEm24BIyIBLDZILD-_NAsROsZGYU8I-0TR4OeRHPj7S9gYOtK5jpc8WyKjm_vmgF3bTbVC90YsHHifRU');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Fresh</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Parsnip</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">0.9 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$1,800 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+<!-- Daikon -->
+<div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden hover:shadow-xl transition-all group flex flex-col">
+<div class="relative h-48 w-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Long white daikon radishes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYRLmB3YFww2R6fs_nhMUBfk55g6obZqJzE0cfPJbr5VQS0kAHYd7qdItMVjf3VJHHLNTGKYGEhIvd98X7hZFRrovLoBJwrNtGeEEbt1tJfCp-aNMzJzEycK-GKGoXHhqryQxPR8-maYwYIRcOdidU-rIF6mVNUgMu0wjK7dv9VxpAXVNaqznuRGWDGuRN9zrwc4mmvAJDTcAPIoWEOexTIUNKfhsTcsM3ChqpceKdIKfwmTFaPPQJkx865Etl3Ywf7t-9wlgZdJI');"></div>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">Stable</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Daikon</h3>
+<button type="button" class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit_square</span></button>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Current Stock</span>
+<span class="text-sm font-black text-slate-800 dark:text-slate-100">2.1 MT</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Market Price</span>
+<span class="text-sm font-semibold text-primary">$1,300 <span class="text-[10px] text-slate-400">/ ton</span></span>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
+<button class="w-full py-2 bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded hover:bg-primary/10 hover:text-primary transition-all">VIEW LOGISTICS</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Dashboard Summary Footer -->
+<div class="mt-12 p-8 bg-[#e7f3eb] dark:bg-white/5 rounded-2xl flex flex-wrap gap-8 justify-around items-center border border-primary/10">
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Total Tonnage</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">7,046 <span class="text-sm font-normal">MT</span></p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Valuation</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">UGX 296.4M</p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">A-Grade Ratio</p>
+<p class="text-3xl font-black text-primary">68%</p>
+</div>
+</div>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

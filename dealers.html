@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dealer &amp; Supplier Management Portal | KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1a3321;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#0d1b12] dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<aside class="hidden lg:flex w-64 flex-col border-r border-[#e7f3eb] dark:border-[#1a3321] bg-white dark:bg-[#0d1b12]">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<h1 class="font-bold text-lg tracking-tight">KGL Groceries</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-all" href="/Dashboard.html">
+<span class="material-symbols-outlined">group</span>
+                Dashboard
+            </a>
+</nav>
+<div class="p-4 border-t border-[#e7f3eb] dark:border-[#1a3321]">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCzmhDkMZOAmPhQJGS6wVtNUG_8kIewQrERKnuZ5sqyHH5z4okOhfmAHNOzdwL6AQ7x6S0Z16E_TdtBZfdmmrF1zqZSMkH7AxuaquD520_5hYSHz9Tx0ouk3A63Tw37g7xpv59uJ1L214mr8FFI5B68gPrW-4RucnABmnG04mEchFdItA7rgrByieHHIHWcDtUJrIgA3ldfFv5FY4TTuNp0V2tZnhDgdVPyTTU_CHesbb_p_dn1k0lrF1gUL34j45M0Sg9yKTKgw3M')"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Admin User</span>
+<span class="text-xs text-slate-500">System Manager</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+<header class="h-16 border-b border-[#e7f3eb] dark:border-[#1a3321] bg-white dark:bg-[#0d1b12] px-8 flex items-center justify-between z-10">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none bg-slate-100 dark:bg-white/5 rounded-lg focus:ring-2 focus:ring-primary/50 text-sm placeholder:text-slate-400" placeholder="Search dealers by name, ID, or product..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-[#0d1b12]"></span>
+</button>
+<button class="bg-primary hover:bg-opacity-90 text-background-dark px-5 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm active:scale-95" onclick="document.getElementById('dealer-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden'); document.getElementById('drawer-title').innerText = 'Add New Dealer'; document.getElementById('drawer-subtitle').innerText = 'Register a new supplier to the system';">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Add New Dealer
+                </button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8">
+<div class="mb-8">
+<h2 class="text-3xl font-black tracking-tight text-[#0d1b12] dark:text-white">Dealer Management</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Manage and track all suppliers, farms, and corporate partners in the KGL ecosystem.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-[#162a1c] p-6 rounded-xl border border-[#e7f3eb] dark:border-[#1a3321] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Dealers</p>
+<p class="text-2xl font-black">1,284</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#162a1c] p-6 rounded-xl border border-[#e7f3eb] dark:border-[#1a3321] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-12 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active</p>
+<p class="text-2xl font-black">1,102</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#162a1c] p-6 rounded-xl border border-[#e7f3eb] dark:border-[#1a3321] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-12 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pending Orders</p>
+<p class="text-2xl font-black">42</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#162a1c] p-6 rounded-xl border border-[#e7f3eb] dark:border-[#1a3321] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Volume</p>
+<p class="text-2xl font-black">$4.2M</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#0d1b12] rounded-xl border border-[#e7f3eb] dark:border-[#1a3321] overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-white/5 border-b border-[#e7f3eb] dark:border-[#1a3321]">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Dealer ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Dealer Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Primary Contact</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Location</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7f3eb] dark:divide-[#1a3321]">
+<tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">D-9021</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">FF</div>
+<span class="font-bold text-[#0d1b12] dark:text-white">Fresh Farms Co.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold">Farm</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex flex-col">
+<span class="text-[#0d1b12] dark:text-white">John Doe</span>
+<span class="text-slate-500 text-xs">+254 701 234 567</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Nairobi, Kenya</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wide">
+<span class="size-1.5 rounded-full bg-primary"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-sm" onclick="document.getElementById('dealer-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden'); document.getElementById('drawer-title').innerText = 'Dealer Details'; document.getElementById('drawer-subtitle').innerText = 'Editing Fresh Farms Co.';">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">D-8842</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">GB</div>
+<span class="font-bold text-[#0d1b12] dark:text-white">Global Bulk Ltd</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold">Company</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex flex-col">
+<span class="text-[#0d1b12] dark:text-white">Sarah Smith</span>
+<span class="text-slate-500 text-xs">sarah@globalbulk.com</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Mombasa, Kenya</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wide">
+<span class="size-1.5 rounded-full bg-primary"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-sm" onclick="document.getElementById('dealer-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden'); document.getElementById('drawer-title').innerText = 'Dealer Details'; document.getElementById('drawer-subtitle').innerText = 'Editing Global Bulk Ltd';">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">D-7731</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-xs">OR</div>
+<span class="font-bold text-[#0d1b12] dark:text-white">Organic Roots</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold">Individual</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex flex-col">
+<span class="text-[#0d1b12] dark:text-white">Michael Kay</span>
+<span class="text-slate-500 text-xs">+254 733 987 654</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Nakuru, Kenya</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-400 text-xs font-bold uppercase tracking-wide">
+<span class="size-1.5 rounded-full bg-slate-400"></span> Inactive
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-sm" onclick="document.getElementById('dealer-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden'); document.getElementById('drawer-title').innerText = 'Dealer Details'; document.getElementById('drawer-subtitle').innerText = 'Editing Organic Roots';">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">D-6620</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">GV</div>
+<span class="font-bold text-[#0d1b12] dark:text-white">Green Valley</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold">Farm</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex flex-col">
+<span class="text-[#0d1b12] dark:text-white">Alice W.</span>
+<span class="text-slate-500 text-xs">alice@gvfarms.co.ke</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Eldoret, Kenya</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wide">
+<span class="size-1.5 rounded-full bg-primary"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-sm" onclick="document.getElementById('dealer-drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden'); document.getElementById('drawer-title').innerText = 'Dealer Details'; document.getElementById('drawer-subtitle').innerText = 'Editing Green Valley';">Edit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-white/5 border-t border-[#e7f3eb] dark:border-[#1a3321] flex items-center justify-between">
+<p class="text-xs text-slate-500 font-bold uppercase">Showing 4 of 1,284 dealers</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded border border-[#cfe7d7] text-xs font-bold hover:bg-white dark:hover:bg-white/5 transition-all">Prev</button>
+<button class="px-3 py-1 rounded border border-[#cfe7d7] text-xs font-bold bg-primary text-background-dark">1</button>
+<button class="px-3 py-1 rounded border border-[#cfe7d7] text-xs font-bold hover:bg-white dark:hover:bg-white/5 transition-all">2</button>
+<button class="px-3 py-1 rounded border border-[#cfe7d7] text-xs font-bold hover:bg-white dark:hover:bg-white/5 transition-all">3</button>
+<button class="px-3 py-1 rounded border border-[#cfe7d7] text-xs font-bold hover:bg-white dark:hover:bg-white/5 transition-all">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 bg-background-dark/50 backdrop-blur-sm z-20 hidden" id="drawer-overlay" onclick="document.getElementById('dealer-drawer').classList.add('translate-x-full'); this.classList.add('hidden');"></div>
+<div class="fixed inset-y-0 right-0 w-[480px] bg-white dark:bg-[#0d1b12] shadow-2xl border-l border-[#e7f3eb] dark:border-[#1a3321] z-30 flex flex-col transform transition-transform duration-300 translate-x-full" id="dealer-drawer">
+<div class="p-6 border-b border-[#e7f3eb] dark:border-[#1a3321] flex items-center justify-between bg-primary/5">
+<div>
+<h3 class="text-xl font-black" id="drawer-title">Dealer Details</h3>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wide" id="drawer-subtitle">Enter information below</p>
+</div>
+<button class="size-8 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center transition-all" onclick="document.getElementById('dealer-drawer').classList.add('translate-x-full'); document.getElementById('drawer-overlay').classList.add('hidden');">
+<span class="material-symbols-outlined text-slate-500">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<section class="space-y-4">
+<div class="flex items-center gap-2 text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-sm">info</span>
+                    BASIC INFORMATION
+                </div>
+<div class="grid grid-cols-1 gap-4">
+<div class="space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Dealer Name</label>
+<input class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="e.g. Fresh Farms Co." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Category</label>
+<select class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary">
+<option>Farm</option>
+<option>Company</option>
+<option>Individual</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Location</label>
+<input class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="e.g. Nairobi, Kenya" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center gap-2 text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-sm">contact_phone</span>
+                    CONTACT DETAILS
+                </div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Contact Person</label>
+<input class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Office Line</label>
+<input class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="+254 700 000 000" type="tel"/>
+</div>
+<div class="col-span-2 space-y-1">
+<label class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Email Address</label>
+<input class="w-full bg-slate-50 dark:bg-white/5 border-[#e7f3eb] dark:border-[#1a3321] rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="procurement@dealer.com" type="email"/>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center gap-2 text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-sm">category</span>
+                    PRODUCTS SUPPLIED
+                </div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-primary/10 border border-primary/20 text-xs font-bold rounded-lg flex items-center gap-1">Organic Tomatoes <button class="hover:text-red-500">×</button></span>
+<span class="px-3 py-1.5 bg-primary/10 border border-primary/20 text-xs font-bold rounded-lg flex items-center gap-1">Bell Peppers <button class="hover:text-red-500">×</button></span>
+<button class="px-3 py-1.5 border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs font-bold rounded-lg hover:border-primary hover:text-primary transition-colors">+ Add Product</button>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center gap-2 text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-sm">history</span>
+                    RECENT TRANSACTIONS
+                </div>
+<div class="space-y-3">
+<div class="p-3 rounded-lg border border-[#e7f3eb] dark:border-[#1a3321] flex items-center justify-between text-sm">
+<div>
+<p class="font-bold">#ORD-44910</p>
+<p class="text-xs text-slate-500">Oct 12, 2023</p>
+</div>
+<div class="text-right">
+<p class="font-bold">$1,240.00</p>
+<p class="text-xs text-primary font-bold">COMPLETED</p>
+</div>
+</div>
+<div class="p-3 rounded-lg border border-[#e7f3eb] dark:border-[#1a3321] flex items-center justify-between text-sm">
+<div>
+<p class="font-bold">#ORD-44822</p>
+<p class="text-xs text-slate-500">Sep 28, 2023</p>
+</div>
+<div class="text-right">
+<p class="font-bold">$3,100.00</p>
+<p class="text-xs text-primary font-bold">COMPLETED</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 py-2 border-2 border-dashed border-[#cfe7d7] text-xs font-bold text-slate-500 hover:text-primary hover:border-primary transition-all rounded-lg uppercase tracking-widest">
+                    View Full Procurement Log
+                </button>
+</section>
+</div>
+<div class="p-6 border-t border-[#e7f3eb] dark:border-[#1a3321] bg-slate-50 dark:bg-white/5 flex gap-3">
+<button class="flex-1 bg-primary text-background-dark font-black py-3 rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2" onclick="document.getElementById('dealer-drawer').classList.add('translate-x-full'); document.getElementById('drawer-overlay').classList.add('hidden');">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                SAVE CHANGES
+            </button>
+<button class="px-4 py-3 border border-[#cfe7d7] font-bold text-sm rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all" onclick="document.getElementById('dealer-drawer').classList.add('translate-x-full'); document.getElementById('drawer-overlay').classList.add('hidden');">
+                CANCEL
+            </button>
+</div>
+</div>
+</div>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.js"></script>
+</body></html>

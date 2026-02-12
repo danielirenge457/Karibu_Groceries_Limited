@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Finance &amp; Admin Hub | KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0ced5b",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined">local_mall</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-extrabold tracking-tight">KGL Groceries LTD</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors py-5" href="Employees_Management.html">Staff</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors py-5" href="Payroll_Management.html">Payroll</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors py-5" href="WalletPayment.html">Wallet</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button data-action="logout" title="Logout" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-red-600">
+<span class="material-symbols-outlined">logout</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex items-center gap-3 pl-1">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900 dark:text-white">James Wilson</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Director</p>
+</div>
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 overflow-hidden bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIsA5W6zLroXpCKZL6Ht6VBafuib6rOh70GIXgH99w2V1uj7Ki0b8Stpery8_i4kBNNGTtYjoozXD3FWqo9ZtVVzN_DgdmjYmr8Avj_RU8aqiCoBG_rh-ipcqfVVDMujpJzyMmg35X_VUVyUqoOi7Je9JOJcnsTViSlrlWTraK8_NCtEtEMHtwqfOFyf-Q88IBkP53_j3PgcoDG2SGxTMgvIZFn3L4GWlIkOWo9Jt7RQczTk9A9lKvKQQ0C0TXlNT9Vx_c2pRVIiE")'>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[1440px] mx-auto w-full px-6 py-8">
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Finance &amp; Admin Operations Hub</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1 font-medium">Executive oversight and system controls for fiscal year 2024</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200"></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-300"></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-400 flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Active Managers</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Revenue</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<p class="text-3xl font-black text-slate-900 dark:text-white mb-1">$4,285,400</p>
+<div class="flex items-center gap-1.5">
+<span class="text-primary text-xs font-bold flex items-center bg-primary/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12.5%
+                </span>
+<span class="text-slate-400 text-[10px] font-medium uppercase tracking-wide">vs last quarter</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Operational Costs</p>
+<span class="material-symbols-outlined text-slate-400">receipt_long</span>
+</div>
+<p class="text-3xl font-black text-slate-900 dark:text-white mb-1">$2,812,150</p>
+<div class="flex items-center gap-1.5">
+<span class="text-red-500 text-xs font-bold flex items-center bg-red-500/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 4.2%
+                </span>
+<span class="text-slate-400 text-[10px] font-medium uppercase tracking-wide">vs last month</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/30 dark:border-primary/20 shadow-sm ring-1 ring-primary/20">
+<div class="flex justify-between items-start mb-4">
+<p class="text-sm font-semibold text-primary uppercase tracking-wider">Net Profit</p>
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<p class="text-3xl font-black text-slate-900 dark:text-white mb-1">$1,473,250</p>
+<div class="flex items-center gap-1.5">
+<span class="text-primary text-xs font-bold flex items-center bg-primary/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 18.1%
+                </span>
+<span class="text-slate-400 text-[10px] font-medium uppercase tracking-wide">target reached</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Credit</p>
+<span class="material-symbols-outlined text-orange-400">pending_actions</span>
+</div>
+<p class="text-3xl font-black text-slate-900 dark:text-white mb-1">$125,400</p>
+<div class="flex items-center gap-1.5">
+<span class="text-primary text-xs font-bold flex items-center bg-primary/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> 2.5%
+                </span>
+<span class="text-slate-400 text-[10px] font-medium uppercase tracking-wide">recovery plan active</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col xl:flex-row gap-8 items-start">
+<div class="flex-1 space-y-8 w-full">
+<section>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span> Administrative Controls
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="group flex flex-col gap-3 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary transition-all text-left shadow-sm">
+<div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Approve Pending Expenses</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">14 requests awaiting review</p>
+</div>
+</button>
+<button class="group flex flex-col gap-3 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary transition-all text-left shadow-sm">
+<div class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">security_update_good</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Audit User Activity</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">View 24h system logs</p>
+</div>
+</button>
+<button class="group flex flex-col gap-3 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary transition-all text-left shadow-sm">
+<div class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings_suggest</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">System Configuration</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage global platform rules</p>
+</div>
+</button>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex flex-col">
+<div class="flex flex-col gap-4 mb-6">
+<div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">September Payroll Cycle</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Payment ID: PAY-2024-09-001</p>
+</div>
+</div>
+<div class="relative pt-2 flex-1">
+<div class="flex mb-4 items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-400">
+<span class="text-primary flex items-center gap-1">Calculation <span class="material-symbols-outlined text-[12px]">check_circle</span></span>
+<span class="text-primary flex items-center gap-1">Review <span class="material-symbols-outlined text-[12px]">check_circle</span></span>
+<span class="text-slate-900 dark:text-white">Approvals</span>
+<span>Disbursement</span>
+</div>
+<div class="overflow-hidden h-3 mb-4 text-xs flex rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-primary transition-all duration-500" style="width: 75%"></div>
+</div>
+<div class="flex justify-between items-center text-sm mb-6">
+<p class="font-medium text-slate-600 dark:text-slate-400 italic">"Waiting for final CFO signature"</p>
+<p class="font-black text-slate-900 dark:text-white">75% Complete</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-lg transition-colors">View Details</button>
+<button class="flex-1 px-4 py-2 bg-primary text-slate-900 text-sm font-black rounded-lg hover:brightness-105 transition-all shadow-sm shadow-primary/20">Release Funds</button>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col shadow-sm">
+<div class="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<h2 class="font-black text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">list_alt</span> Real-time Hub Log
+                        </h2>
+<span class="size-2 rounded-full bg-red-500 animate-pulse"></span>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[300px] p-4 space-y-4">
+<div class="flex gap-3">
+<div class="mt-0.5 size-7 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base">paid</span>
+</div>
+<div class="flex-1">
+<p class="text-xs text-slate-900 dark:text-white font-bold">Large Transaction <span class="text-[10px] font-medium text-slate-400 ml-1">2m ago</span></p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Transfer of $14,500 to 'Global Fresh'.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="mt-0.5 size-7 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base">edit_note</span>
+</div>
+<div class="flex-1">
+<p class="text-xs text-slate-900 dark:text-white font-bold">Config Change <span class="text-[10px] font-medium text-slate-400 ml-1">45m ago</span></p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Updated Vendor Tax parameters.</p>
+</div>
+</div>
+</div>
+<button class="w-full p-3 text-[10px] font-bold text-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors uppercase tracking-widest border-t border-slate-100 dark:border-slate-800">
+                        View Audit Trail
+                    </button>
+</section>
+</div>
+</div>
+<aside class="w-full xl:w-[380px] shrink-0 xl:sticky xl:top-24">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg overflow-hidden ring-1 ring-slate-900/5">
+<div class="p-5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-orange-500">pending_actions</span>
+<h2 class="font-black text-slate-900 dark:text-white uppercase tracking-tight text-sm">Pending Approvals</h2>
+</div>
+<span class="px-2.5 py-1 bg-orange-500 text-white text-[11px] font-black rounded-full shadow-sm shadow-orange-500/30">06</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-950/30 px-2 py-0.5 rounded">Financial</span>
+<span class="text-[10px] font-medium text-slate-400">Urgent</span>
+</div>
+<h3 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">Large Credit Sale</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+<strong>$12,400.00</strong> requested by <span class="text-slate-700 dark:text-slate-300 font-semibold">Sarah Jenkins</span> (Sales Dept)
+                        </p>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-lg transition-colors">Review</button>
+<button class="py-2 px-3 bg-primary text-slate-900 text-xs font-black rounded-lg hover:brightness-105 transition-all">Approve</button>
+</div>
+</div>
+<div class="p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-950/30 px-2 py-0.5 rounded">Admin</span>
+<span class="text-[10px] font-medium text-slate-400">New Hire</span>
+</div>
+<h3 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">Staff Onboarding Request</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                            Logistics Team Expansion (3 members) requested by <span class="text-slate-700 dark:text-slate-300 font-semibold">Mark Thompson</span>
+</p>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-lg transition-colors">Review</button>
+<button class="py-2 px-3 bg-primary text-slate-900 text-xs font-black rounded-lg hover:brightness-105 transition-all">Approve</button>
+</div>
+</div>
+<div class="p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-primary dark:text-primary uppercase tracking-widest bg-primary/10 px-2 py-0.5 rounded">Expense</span>
+<span class="text-[10px] font-medium text-slate-400">Reimbursement</span>
+</div>
+<h3 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">Travel Reimbursements</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+<strong>$840.50</strong> requested by <span class="text-slate-700 dark:text-slate-300 font-semibold">Linda Chen</span> (Field Audit)
+                        </p>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-lg transition-colors">Review</button>
+<button class="py-2 px-3 bg-primary text-slate-900 text-xs font-black rounded-lg hover:brightness-105 transition-all">Approve</button>
+</div>
+</div>
+</div>
+<button class="w-full p-4 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors uppercase tracking-widest bg-slate-50/50 dark:bg-slate-800/30 border-t border-slate-200 dark:border-slate-800">
+                    View All 14 Requests
+                </button>
+</div>
+</aside>
+</div>
+</main>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body>
+</html>

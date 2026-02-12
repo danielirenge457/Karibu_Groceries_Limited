@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Maize Inventory Management - KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d452",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#0d1b12] dark:text-white transition-colors duration-200">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-solid border-[#e7f3eb] dark:border-white/10 px-4 md:px-10 py-3">
+<div class="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">KGL Groceries LTD</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-[#0d1b12] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="Sales.html">Sales Agent</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden bg-[#e7f3eb] dark:bg-white/5 border border-transparent focus-within:border-primary">
+<div class="text-primary flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full text-[#0d1b12] dark:text-white placeholder:text-[#4c9a66] px-4 pl-2 text-sm font-normal" placeholder="Search varieties..." type="text">
+</div>
+</label>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto py-8 px-4 md:px-10">
+<!-- Breadcrumbs -->
+<nav class="flex flex-wrap gap-2 mb-4">
+<a class="text-[#4c9a66] text-sm font-medium hover:underline" href="Agent_Sales_Terminal.html">Sales Terminal</a>
+<span class="text-[#4c9a66] text-sm font-medium">/</span>
+<span class="text-[#0d1b12] dark:text-white text-sm font-bold">Maize Varieties</span>
+</nav>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-6 mb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-[#0d1b12] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Maize Inventory Management</h1>
+<div class="flex gap-3">
+</div>
+</div>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+<!-- Variety Card 1 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Heap of white maize kernels" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmMEB-Hk5d1dudpS_wuKr6NKR-zrVqOoIAWyPo05UwA8ooIaAUE4qEYJ1g77qrpw2bgVryakBC8y8NIWb759qnwqw7MhgKU8d3yXTe3cgJSb1aCFL2cb6WmfSLjYhbO7oFzuBTPV9nypwKegCVtHIGKipEOek2YL7WLaW8_pFR3DAV30B_QyoTMItpChkY5V8xjI7S0t35vZWdf727rXVlPyHXdrCjx02vHGFUasNAFWGdjuOiHYSQnYQcuXwbA2UcjxBL20lZfl8')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade A</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">White Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">1,240 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 42,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 2 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Yellow maize kernels" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSFZ2i2k8TZYWX8Gv7Og8JqzLPxboM5zVG6WGHHrtaVqdDnNi2RLmbr-cfOoo-8Lf4SXYK8oAN4MfLuTZt4z8PPZQ86aT0zD8aZWWcVZgoc4CYgAFfDWMPzXKcEBCBFYoW1mo_LwN_tvW4ldo2ssNSnFeCewrXz4oBm2TC4YiLbUN0kqVGeddMy9G1VGdyUVDKDuwaEaWRSFp1eFxAL_k8vXoKIkJz2Ubu5pcPQIYcG4YvErTsbNnAfw5TQt-GZhfrzqrJY9UqhkE')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-amber-500 text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade B</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Yellow Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">850 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 38,500</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 3 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Fresh corn on the cob" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjx8mkjUHbrLJ35qjl9xWtzPFWxbd4sVX6Xd4USY1KX7lI7pqoAs9CIbvtcHtoxa3uImGB6O1X-JGeY3dsnLThSHg21QkRhZA--V2_ccqwQz0AIG7dsAxNfCQshtMCQCU4NXYezLU1DGzHnfk4T_mVEKhbx_WPCLEf7hGVVp0ZilKLG4mVIUJNCoc45MXZY3zlSxV7K6pSa58-6PtDh4uWuqPsl9KVGd6_Y21ZkeRIE59EPINmnM9ItG_395zX_O184y7JeDah-u4')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade A</span>
+</div>
+<div class="absolute bottom-3 right-3">
+<span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">Low Stock</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Sweet Corn</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg text-red-500">12 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 95,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 4 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Popcorn kernels in a bowl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD43_-lRWXcmkM3F_vCNBKtaUZhKGe8lSnP9wBBBDHbFgCWOt-N-EErfYkMSVMl5Kf-Tp8UbApOOU0T7I2XUzNYzMqCZjUChqvj2xMGsXQEU7_Y2FbB7jtmJtkYB_h5mW2P_4fyvBN2LgxiuVw0CcPcBXzpE6-23Y3mSoKc1QFLHzGHrv2M02WktP63tL9JgXD634LXUn_6rRJwxKNHlN9HN-__qgSIFNP6MvDipL2ofLgU_-u-456vJlz-GE4wWq5TQ7QlyqCn3tI')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-amber-500 text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade B</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Popcorn Kernels</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">210 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 58,200</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 5 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Hard flint maize varieties" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBWfheNy2vhWvIPORkEg8T0sSdnWY7rk6Zdoj1UD0BTiNPSt5CH7jfIsB_X-pgp72ieABxb0m0uDpYiOY43knW01xuZv9wvQ1A4QM-xTODIR-gtCFvojzyBnuBecdYqhcIr7ygTK0BKGR2LepfOqcDrbwcPlKoBebXOp9xJTjjr86GViL8fLu5Gf2r6QYmTWC-KKyQao_pvotdbZsVu2YW2hj3k14voBRSdKqb2Lx3bHRM8XZY_YiS6mOtN91XgsvUK-7cuwsg1-Dg')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-slate-400 text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade C</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Flint Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">45 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 32,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 6 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Dent maize close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCh28PhRDKUVRHECy1zmKqWlP7BZWBCUT5ibzHiuosZoJYA_4AhSSnRal-nVWHFFGtkhVnZ7imiTqrUh7gfA8XJQ0c5Srv-oLL7z63L4-iBncxtgfHxgC74-fa5acU95jeW42mATzay9yxxwm46kOwoU2kxLJIXuKrSNuinSx6jHLmNtjOv3JNfEPmiS8S-ZiwxFsEKkp0PH3D1k4SSEcDIWvce2NFyfaZiWUm-q2Z2RN2OSp12UX1Na1HUyogJ7F2y9U6VX-YYoU4')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade A</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Dent Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">3,400 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 39,800</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 7 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Soft flour maize texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCzE4P7ot6sclcaOOOunkoJYarMVvLti3dX-iCc2P3PF1FQ8OtxsyZAsGkTw7TPHAftaCz1_ACyt5nvWi2ygQVBOyon8Yjo_2oDzjKDdqheX-KqMNyYGE0TIE2cQQunrF4y8ZG2GaeBgq3J3N30gQQKO9-6SEZT8U_aCsdIRRw2te0thds2xKhJh_QtrabZ5G9UCgG0CL-XUZY-huO0I1K5nPShLyoq9ibh4MLwG08dnGmm-oZmSzJnQUJmMVnJe5oeBWZhn4mHpVs')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-amber-500 text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade B</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Flour Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">1,100 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX41,500</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 8 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Pod maize variety" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfsEHdOdAPFHN7Gwp0KvJrelQu3B49ASUtvfbE4XvB-8u08tjBjVHNR4W5VcfM1hX1g2gA16EC8U18Xf6emWmH7OmuCMzC5EAsvl5K6wK25LAaQoVB5QtiHwRwGxNW147KnfJqZMVySjvCJtM53WIZJqmsrIEM-XuCXJ9dApnMG--jc8NKZqDNIzBwknkoVzk7zUdxUcHjj2Sa4TZ-1HEzaiATEPV3JBd5JDwHekQFofAm0USyP_bpJOdBy8ZNphcvj4FUb-Gcaxo')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-slate-400 text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade C</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Pod Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">5 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 28,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 9 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Waxy maize grains" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVU_BrGuryqZlhnLsPxSv654sB-HQJzrBO36j9a91kwueItQ4i2sNKWhe5nwcHxDqz8QO713l5VWbgL9fhExgfWXlyN-Gi7eFIJJfEuGuSxxYYb-eKSdT1PjqU0MHDW2y23H0Og4sTujWvdmNuo1pItvSzYbylSksV943knUYTPIYBo2cprOxJtrUqdYFkXcgSDMFQWb1XD6ks05MoAx9IBsbZaXKFGfa-0pNkewTLhShX9qoJ3aWCoeGwufkL0B-pB6uScGq1XWA')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade A</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Waxy Maize</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">95 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 45,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Variety Card 10 -->
+<div class="group bg-white dark:bg-white/5 rounded-xl border border-[#e7f3eb] dark:border-white/10 overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+<div class="relative h-48 overflow-hidden cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Fresh baby corn basket" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXp_waMiUzEmtSUS1mvx93HSdChzbP3rBCtZZwi7KmLvXhC3Wo0D9hntxrvenN0H6ARHbpskNh2nhCwcQZbXmk2ImvR-SKioJy1BXuKuKBxQ6Fmav87_hfL1sRjr6GvNk_Cd9DiaDIFaMEhrYzyLh_NHUrXk0XCvxDgYcUjELPa0ssL33n_rKU9xvcaDXUjCUgTWOxkViR_72ztSb1FGEWQhIAI9O0do4w-5_91keMRgfpMMykSaj-t6zzSGDbxa9LYRAlQV4xTWg')"></div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded">Grade A</span>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Baby Corn</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-baseline">
+<span class="text-xs text-[#4c9a66] font-medium uppercase tracking-wider">Stock Levels</span>
+<span class="font-black text-lg">34 <small class="text-xs font-normal">MT</small></span>
+</div>
+<div class="flex justify-between items-center bg-background-light dark:bg-white/5 p-2 rounded-lg">
+<span class="text-xs text-[#4c9a66]">Price/Ton</span>
+<span class="font-bold text-primary">UGX 110,000</span>
+</div>
+<button class="w-full py-2 bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">
+                            UPDATE PRICE
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Dashboard Summary Footer -->
+<div class="mt-12 p-8 bg-[#e7f3eb] dark:bg-white/5 rounded-2xl flex flex-wrap gap-8 justify-around items-center border border-primary/10">
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Total Tonnage</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">7,046 <span class="text-sm font-normal">MT</span></p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Valuation</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">UGX 296.4M</p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">A-Grade Ratio</p>
+<p class="text-3xl font-black text-primary">68%</p>
+</div>
+</div>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

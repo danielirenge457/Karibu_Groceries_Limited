@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agent Sales Terminal POS - KGL Groceries</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d452",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .numpad-btn {
+            @apply flex items-center justify-center bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-700 h-16 text-xl font-bold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b12] dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f3eb] dark:border-gray-800 bg-white dark:bg-background-dark px-6 py-3 shrink-0">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#0d1b12] dark:text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">KGL Terminal</h2>
+</div>
+<div class="flex items-center gap-2 bg-[#e7f3eb] dark:bg-gray-800 px-3 py-1.5 rounded-full">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs font-semibold text-[#4c9a66] dark:text-primary">ONLINE - MAIN WAREHOUSE</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-1">
+  <a class="px-3 py-2 text-sm font-semibold rounded-lg bg-primary/10 text-primary" href="Sales.html">Sales History</a>
+</div>
+<div class="flex-1 max-w-md px-8">
+<label class="relative flex flex-col w-full h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4c9a66] flex border-none bg-[#e7f3eb] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d1b12] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#e7f3eb] dark:bg-gray-800 focus:border-none h-full placeholder:text-[#4c9a66] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal" placeholder="Search products or scan barcode..." value="">
+</div>
+</label>
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left: Product Selection -->
+<section class="flex-1 flex flex-col min-w-0 border-r border-[#e7f3eb] dark:border-gray-800">
+<!-- Category Tabs -->
+<div class="bg-white dark:bg-background-dark px-6 shadow-sm z-10">
+<div class="flex border-b border-[#cfe7d7] dark:border-gray-800 gap-8 overflow-x-auto no-scrollbar">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-[#0d1b12] dark:text-white pb-[13px] pt-4 shrink-0" href="Agent_Sales_Terminal.html">
+<p class="text-sm font-bold tracking-[0.015em]">All Cereals</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#4c9a66] pb-[13px] pt-4 shrink-0" href="Maize.html">
+<p class="text-sm font-bold tracking-[0.015em]">Maize</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#4c9a66] pb-[13px] pt-4 shrink-0" href="Rice.html">
+<p class="text-sm font-bold tracking-[0.015em]">Rice</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#4c9a66] pb-[13px] pt-4 shrink-0" href="Beans.html">
+<p class="text-sm font-bold tracking-[0.015em]">Beans</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#4c9a66] pb-[13px] pt-4 shrink-0" href="Tubers.html">
+<p class="text-sm font-bold tracking-[0.015em]">Tubers</p>
+</a>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="flex-1 overflow-y-auto p-6 bg-background-light dark:bg-background-dark">
+<div class="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4">
+<!-- Product Card -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all group">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Yellow Maize in sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD8cN-G3XcKAsihJ2w6HDMRQM5UfYBjlYTHwxviY08Q8vh97W04AEQsfyQG7AZRXmrtHgUYr1id7j0iOwLHHJhmV6ulTWnlxullkuKErpbCSA97pbSm96QqPp8KM4YiHRLc2k19AnZFzLzw3Er6TCGQyEn3-1WiAAB1NjReFdqGaoTJhD-H-Ggc95dtMw1TlXeqL61RYnBpy9dOrXs0x2p5lQjGDeCUazOhJRmuNH1Ir3_6iQh9Hm4BXGG9Z44_FSljyDPZqSskojU");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">128 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Yellow Maize (50kg)</p>
+<p class="text-primary text-base font-bold mt-1">GHS 320.00</p>
+</div>
+</div>
+<!-- Repeat Products -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="White Rice sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7tu_cAZxXbkSt5eBbGeGCqLTGAxVaEBvzMVyt7tX8F6NBINJnntxkik2Q_XYyoQsZwwVfvycxcaZnJKSp3icn4X0BZ6bjKkPHOCqCgjHKY1XFFpXlFEenDOPM_ZyRxrFAutaN8RNdLNn2_CX8eIvt3lwdhbPzkVlFtsNGbgz65rF5U1CpS0DKDFHff82mPbLkLb5VvJG1vCAAwQusijmIspy6zE-FMMqjtQAq59XiAQF6H2-VMzCfh8xYVx3brgV4OryYuuMmudI");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">45 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">White Rice (25kg)</p>
+<p class="text-primary text-base font-bold mt-1">UGX 5879</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Brown Beans sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAROrunI5Qe38IpuR1s6oXVoOgma2VObM8U_bZdM1CqtNAUGXvVKTfvgOGWBECNZq2BqXMF1ZIHCDNtbUVjwaQ_rOrtp3isYcNLd_YXvCf4wYqt2qz0-R20Nur3NjOPjtX-HH8Zr1xjxhDur4PdIW_jtvXKso520wSBODyBp_hyqIJUZkm9rgF4bMvtygHr73CazLQ27UfabwgB8_lWloT0_hT5QHqSbe-eDdO3SetNvmSqMKEtyMknKiBl14iLAF9VCGtum9cE8cM");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">12 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Brown Beans (50kg)</p>
+<p class="text-primary text-base font-bold mt-1">UGX 3700</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Soya Beans sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqIHaoCNb2FCIW0rupnOSgm1U7I7L6QqujP6JhRGJDB9HdDaStSppZwzrV66vDBudAOVfHOhSz85tfN3NT20-2VEyggQg2Ze4PLqveH0nIHDqzcp9_CruPDGqJBGg0JkPlWFGS-1DQ5Vlqe72aLbyeDh8rUF4BoGO2Hu2x97t-t8xi5ibjJwmWcXA4_JkCIByhw-i16gHI00IvgtiLmels7a3hOha9ihrqk3mGTJvE27kw8-2RRLy80LATyG_Zd9wB536yJytcMlk");'>
+<div class="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Low Stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Soya Beans (50kg)</p>
+<p class="text-primary text-base font-bold mt-1">UGX 1200</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Basmati Rice sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWkWSSSU_PErkyukb0j8FjiT8OTBrnyAUH9X7MGFSiJtRNvKIrRjBQP_yS3_-pnGVl1pkiPvNS5k4VSMzRYUEABwbaI7MjIguCiddM2a3LiNemi7T8CNPnep_l6eMvILz8DTItF2Hizpzu2qwaVI91Z8ouJoBlS7lxfvPGptGBN8Ya-90s-4lQqem8iELGJR-saGQV-ZA6ZFqukKzNUAE0HlH2mbvRJ-URpamRB1xap1sT0y53PZkG_sq7B6S6hMKM1EzSQPd0sD4");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">200 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Premium Basmati</p>
+<p class="text-primary text-base font-bold mt-1">UGX 2100</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Millet sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQlaYdXZBijALcnVtWlQdIdHloO8xj2cj7divpAl388pkRrUneXq1IlpTHFuetW4xQkINEqzkfj3zseKuMqvwUt_HERHqEL5YtqFsrJpQ21k7HbQ418fKIXOdkm3j3XKhxh4f2cWnKL1S0a7sUVcLSoJ_lv-QvVti02cOE8lXjGCBr3UvxAZnUvVnpEFgltSGNEhcEXLf7xi_qN7i92WQ0ZJd1pNgpxKS9saapZFARwRDKdsOaLvbrOykJP4vXV0kVLaqf4XAqbzw");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">88 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Millet (50kg)</p>
+<p class="text-primary text-base font-bold mt-1">UGX 3700</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Local Rice sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2SkLOsjB6AWhib4F_3E7ziawfAr3w-NONvEMX1ro4a56_whwVaYMLdzvbydK9xNWLe3UXCR3cmK0WsU5Z_Wz1rjqR3exT5ODLUDrbaFI8FuAMQ2nW_X3nzL2-oIXgR79KI1mNSSb5WQwj2AD85zFfICSpfDBYkP7yZdzFfSitnNkyrJW3DbKRpRZfqfbYd_55APd4e0taLlGEsK0Eg1iHYmcbzsRLUf7phT6r9H5AMlCCETgdMY_a1GLaQVGe31Yw8F_lvWY_Bmw");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">65 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Local Ghana Rice</p>
+<p class="text-primary text-base font-bold mt-1">UGX 5879</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm border border-transparent hover:border-primary cursor-pointer transition-all">
+<div class="aspect-square bg-cover bg-center relative" data-alt="Red Beans sack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuALwzuRLhMl4L219a0cpvTohtZojHaKlJ4cv_CK1ghdN7Nz29V8dqRGx-zXvFEU16ZMnyVc-1S8r-OFSiinMB8F1vW7zgxP9EEE5guTyCFhGgRTt46FrZKdZZ6yNDZBsoan2xHG5uiTo1zQpnXp6Q8y-eFMJUCE6KafXDDvrJs3iwk74M9ZE7TcVeCJL5zVfpmCCJdg_FEFxXxNsVq-TfXKx8L8myRPxpEAKCS2NmVptA9GlBopgNZCwzHRSnpllxzQdiIzsjSx44g");'>
+<div class="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">42 in stock</div>
+</div>
+<div class="p-3">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold line-clamp-1">Red Kidney Beans</p>
+<p class="text-primary text-base font-bold mt-1">UGX 3700</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: Active Basket & Actions -->
+<aside class="w-[400px] flex flex-col bg-white dark:bg-background-dark shadow-2xl z-20">
+<!-- Cart Header -->
+<div class="p-4 border-b border-[#e7f3eb] dark:border-gray-800 flex justify-between items-center">
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-bold">Active Basket</h2>
+<button class="text-red-500 text-sm font-semibold hover:bg-red-50 px-2 py-1 rounded">Clear All</button>
+</div>
+<!-- Cart Items List -->
+<div class="flex-1 overflow-y-auto p-2">
+<!-- Item 1 -->
+<div class="flex items-center gap-3 bg-background-light dark:bg-gray-800 px-3 py-3 rounded-lg mb-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12" data-alt="White Rice small thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBS1uhszZBXgJdYzY8K11CalaUrFFE_Hytq33Hb1zLj9BLe_v5aQhPaF-ss4zFZdA3A9S_DceWWrRyzQTb6bchyD70kxXCgKu6vI5azJdeoSHnbOzOhyTXdGX3VnlpBSGNlOHP99LiRV-EaPlr7sQREw908RF9omme7UbsbfGpVCnfYbipWZ_-Y-XkbmTCpC4LRrVQvt8Karl1g6A2jolnH3uTTjnufzYF-jGOes85Qr1fcolbix5nVC50LQKMS7ad7gK-i03ncsxc");'></div>
+<div class="flex-1 min-w-0">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold truncate">White Rice (50kg)</p>
+<p class="text-[#4c9a66] text-xs">UGX 5879 x 2</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-6 flex items-center justify-center rounded-full bg-[#e7f3eb] dark:bg-gray-700 text-[#0d1b12] dark:text-white">-</button>
+<span class="text-sm font-bold w-4 text-center">2</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-[#e7f3eb] dark:bg-gray-700 text-[#0d1b12] dark:text-white">+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-3 bg-background-light dark:bg-gray-800 px-3 py-3 rounded-lg mb-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12" data-alt="Maize thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBslK_vO0rgmFRL2OWdJcn6Yn3OpqZVlzZmhhXqU7wU6VOG1vwXjuRvXe8vj1d0OlxU4PhGCRRuGjz-cXdOwb7jyib7bMryrdfvcaP0mXh0hO33IXRFrROyKEhzJx2X4VW6cTueds3U8_5GByy3wqgo3SJqsSQKUT0SW2azQ1zM2SCmA496QxXStiOVJ-3XH6j87adz8ANXhDoJKZ-05hCGObif38Jb61tzFd4NlF9YYzNK2sK9RglreorIDV_Yul64m-El7vFdmrU");'></div>
+<div class="flex-1 min-w-0">
+<p class="text-[#0d1b12] dark:text-white text-sm font-bold truncate">Yellow Maize (50kg)</p>
+<p class="text-[#4c9a66] text-xs">UGX 3700 x 1</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-6 flex items-center justify-center rounded-full bg-[#e7f3eb] dark:bg-gray-700 text-[#0d1b12] dark:text-white">-</button>
+<span class="text-sm font-bold w-4 text-center">1</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-[#e7f3eb] dark:bg-gray-700 text-[#0d1b12] dark:text-white">+</button>
+</div>
+</div>
+</div>
+<!-- NumPad Quick Entry -->
+<div class="p-4 bg-background-light dark:bg-gray-900 grid grid-cols-4 gap-2">
+<button class="numpad-btn">1</button>
+<button class="numpad-btn">2</button>
+<button class="numpad-btn">3</button>
+<button class="numpad-btn bg-primary/10 text-primary border-primary/20">Qty</button>
+<button class="numpad-btn">4</button>
+<button class="numpad-btn">5</button>
+<button class="numpad-btn">6</button>
+<button class="numpad-btn bg-primary/10 text-primary border-primary/20">Disc</button>
+<button class="numpad-btn">7</button>
+<button class="numpad-btn">8</button>
+<button class="numpad-btn">9</button>
+<button class="numpad-btn bg-primary/10 text-primary border-primary/20">Price</button>
+<button class="numpad-btn">C</button>
+<button class="numpad-btn">0</button>
+<button class="numpad-btn">.</button>
+<button class="numpad-btn bg-red-100 text-red-500 border-red-200">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+<!-- Summary -->
+<div class="p-6 bg-white dark:bg-background-dark border-t border-[#e7f3eb] dark:border-gray-800">
+<div class="flex justify-between mb-1">
+<span class="text-sm text-[#4c9a66]">Subtotal</span>
+<span class="text-sm font-medium">UGX 1,220.00</span>
+</div>
+<div class="flex justify-between mb-4">
+<span class="text-sm text-[#4c9a66]">Tax (0%)</span>
+<span class="text-sm font-medium">UGX 0.00</span>
+</div>
+<div class="flex justify-between items-center mb-6">
+<span class="text-lg font-bold">Total Payable</span>
+<span class="text-2xl font-black text-primary">UGX 1,220.00</span>
+</div>
+<!-- Action Bar -->
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center gap-1 bg-primary text-[#0d1b12] font-bold py-4 rounded-xl shadow-lg hover:brightness-95">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-xs uppercase">Cash</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 bg-white border-2 border-primary text-primary font-bold py-4 rounded-xl hover:bg-primary/5">
+<span class="material-symbols-outlined">smartphone</span>
+<span class="text-xs uppercase">MoMo</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 bg-[#e7f3eb] dark:bg-gray-800 text-[#0d1b12] dark:text-white font-bold py-4 rounded-xl hover:bg-[#cfe7d7]">
+<span class="material-symbols-outlined">credit_score</span>
+<span class="text-xs uppercase">Credit</span>
+</button>
+</div>
+<button class="w-full mt-4 flex items-center justify-center gap-2 text-sm text-gray-500 font-medium hover:underline">
+<span class="material-symbols-outlined text-sm">print</span>
+                    Hold Transaction (F8)
+                </button>
+</div>
+</aside>
+</main>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unified Enterprise Report Center - KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b12] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#cfe7d7] dark:border-white/10 bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#0d1b12] dark:text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">analytics</span>
+</div>
+<h2 class="text-[#0d1b12] dark:text-white text-lg font-extrabold leading-tight tracking-tight">KGL Groceries</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-[#4c9a66] dark:text-gray-400 text-sm font-semibold hover:text-primary transition-colors" href="Employees_Management.html">Employees</a>
+<a class="text-[#0d1b12] dark:text-white text-sm font-bold border-b-2 border-primary py-1" href="Report.html">Reports</a>
+<a class="text-[#4c9a66] dark:text-gray-400 text-sm font-semibold hover:text-primary transition-colors" href="dealers.html">Dealers</a>
+<a class="text-[#4c9a66] dark:text-gray-400 text-sm font-semibold hover:text-primary transition-colors" href="ProcurementRecording.html">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="hidden md:flex flex-col min-w-48 !h-9 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-[#cfe7d7] dark:border-white/10 overflow-hidden">
+<div class="text-[#4c9a66] flex bg-white dark:bg-[#1a2e20] items-center justify-center pl-3">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-white dark:bg-[#1a2e20] focus:ring-0 h-full placeholder:text-[#4c9a66] px-2 text-sm font-normal" placeholder="Search report..." value="">
+</div>
+</label>
+<div class="flex items-center gap-2">
+<button id="export-report-btn" class="flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-[#0d1b12] text-xs font-bold uppercase tracking-wider hover:brightness-95 transition-all">
+<span>Export Global Report</span>
+</button>
+<div class="flex gap-1 border-l border-[#cfe7d7] dark:border-white/10 pl-2">
+<button id="export-csv-btn" class="flex items-center justify-center rounded-lg h-9 px-3 bg-white dark:bg-[#1a2e20] border border-[#cfe7d7] dark:border-white/10 text-[#0d1b12] dark:text-white hover:bg-[#e7f3eb] dark:hover:bg-primary/20">CSV</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-[#1a2e20] border border-[#cfe7d7] dark:border-white/10 text-[#0d1b12] dark:text-white hover:bg-[#e7f3eb] dark:hover:bg-primary/20">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-white dark:bg-[#1a2e20] border border-[#cfe7d7] dark:border-white/10 text-[#0d1b12] dark:text-white hover:bg-[#e7f3eb] dark:hover:bg-primary/20">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+</div>
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+
+<!-- Report content placeholder --><div id="report-content" class="mt-6"></div>
+</header>
+<main class="flex-1 flex flex-col max-w-[1200px] mx-auto w-full px-6 py-8 gap-8">
+<!-- Page Heading & Controls -->
+<div class="flex flex-wrap items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                        Live System Data
+                    </div>
+<h1 class="text-[#0d1b12] dark:text-white text-4xl font-black leading-tight tracking-tight">Unified Enterprise Report</h1>
+<p class="text-[#4c9a66] dark:text-gray-400 text-sm max-w-xl">Comprehensive operational insights and financial performance across all 42 KGL Groceries branches worldwide.</p>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-[#1a2e20] p-2 rounded-xl border border-[#cfe7d7] dark:border-white/10 shadow-sm">
+<div class="flex items-center gap-2 px-3 border-r border-[#cfe7d7] dark:border-white/10">
+<span class="material-symbols-outlined text-[#4c9a66] text-[20px]">location_on</span>
+<select class="border-none bg-transparent text-sm font-bold text-[#0d1b12] dark:text-white focus:ring-0 cursor-pointer py-1 pl-0 pr-8">
+<option>All Branches</option>
+<option>Downtown Plaza</option>
+<option>Green Valley</option>
+<option>North Station</option>
+</select>
+</div>
+<div class="flex items-center gap-2 px-3">
+<span class="material-symbols-outlined text-[#4c9a66] text-[20px]">calendar_today</span>
+<button class="text-sm font-bold text-[#0d1b12] dark:text-white py-1">Oct 1 - Oct 31, 2023</button>
+</div>
+<button class="bg-[#e7f3eb] dark:bg-primary/20 p-2 rounded-lg text-[#0d1b12] dark:text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+<!-- KPI Summary Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-4 rounded-xl border border-[#cfe7d7] dark:border-white/10 bg-white dark:bg-[#1a2e20] p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">+12.4%</span>
+</div>
+<div>
+<p class="text-[#4c9a66] text-xs font-bold uppercase tracking-wider mb-1">Total Revenue</p>
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-black">$4,250,000</h2>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-[#cfe7d7] dark:border-white/10 bg-white dark:bg-[#1a2e20] p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-orange-100 rounded-lg text-orange-600">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+</div>
+<span class="text-[10px] font-bold text-red-500 bg-red-100 px-2 py-1 rounded-full">+4.2%</span>
+</div>
+<div>
+<p class="text-[#4c9a66] text-xs font-bold uppercase tracking-wider mb-1">Procurement Cost</p>
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-black">$2,105,400</h2>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-[#cfe7d7] dark:border-white/10 bg-white dark:bg-[#1a2e20] p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-blue-100 rounded-lg text-blue-600">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-[10px] font-bold text-blue-500 bg-blue-100 px-2 py-1 rounded-full">Steady</span>
+</div>
+<div>
+<p class="text-[#4c9a66] text-xs font-bold uppercase tracking-wider mb-1">Staff Count</p>
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-black">1,248</h2>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-[#cfe7d7] dark:border-white/10 bg-white dark:bg-[#1a2e20] p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<span class="text-[10px] font-bold text-purple-500 bg-purple-100 px-2 py-1 rounded-full">Active</span>
+</div>
+<div>
+<p class="text-[#4c9a66] text-xs font-bold uppercase tracking-wider mb-1">Total Branches</p>
+<h2 class="text-[#0d1b12] dark:text-white text-2xl font-black">42</h2>
+</div>
+</div>
+</div>
+<!-- Detailed Tabs Section -->
+<div class="bg-white dark:bg-[#1a2e20] rounded-2xl border border-[#cfe7d7] dark:border-white/10 shadow-sm overflow-hidden flex flex-col">
+<!-- Tab Headers -->
+<div class="flex border-b border-[#cfe7d7] dark:border-white/10 overflow-x-auto">
+<button class="flex-1 min-w-[150px] flex items-center justify-center gap-2 border-b-2 border-primary text-[#0d1b12] dark:text-white px-6 py-4 text-sm font-bold bg-primary/5">
+<span class="material-symbols-outlined text-[18px]">equalizer</span>
+                        Sales Summary
+                    </button>
+<button class="flex-1 min-w-[150px] flex items-center justify-center gap-2 border-b-2 border-transparent text-[#4c9a66] dark:text-gray-400 px-6 py-4 text-sm font-bold hover:text-[#0d1b12] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                        Procurement Log
+                    </button>
+<button class="flex-1 min-w-[150px] flex items-center justify-center gap-2 border-b-2 border-transparent text-[#4c9a66] dark:text-gray-400 px-6 py-4 text-sm font-bold hover:text-[#0d1b12] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">list_alt</span>
+                        Inventory Status
+                    </button>
+<button class="flex-1 min-w-[150px] flex items-center justify-center gap-2 border-b-2 border-transparent text-[#4c9a66] dark:text-gray-400 px-6 py-4 text-sm font-bold hover:text-[#0d1b12] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+                        Staff Performance
+                    </button>
+</div>
+<!-- Tab Content: Sales Summary -->
+<div class="p-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Panel: Comparison -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<div class="p-4 rounded-xl bg-background-light dark:bg-background-dark/50 border border-[#cfe7d7] dark:border-white/5">
+<h3 class="text-sm font-bold text-[#0d1b12] dark:text-white mb-4">Sales Split</h3>
+<div class="space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-[#4c9a66]">Regular Sales</span>
+<span class="text-[#0d1b12] dark:text-white">$3,120,000 (73%)</span>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[73%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-[#4c9a66]">Credit Sales</span>
+<span class="text-[#0d1b12] dark:text-white">$1,130,000 (27%)</span>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-400 h-full w-[27%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-background-light dark:bg-background-dark/50 border border-[#cfe7d7] dark:border-white/5">
+<h3 class="text-sm font-bold text-[#0d1b12] dark:text-white mb-2">High Velocity Categories</h3>
+<ul class="space-y-3">
+<li class="flex items-center justify-between">
+<span class="text-xs text-[#4c9a66]">Fresh Produce</span>
+<span class="px-2 py-0.5 text-[10px] font-bold bg-primary/20 text-primary rounded border border-primary/20">High Velocity</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-xs text-[#4c9a66]">Dairy &amp; Eggs</span>
+<span class="px-2 py-0.5 text-[10px] font-bold bg-primary/20 text-primary rounded border border-primary/20">High Velocity</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-xs text-[#4c9a66]">Frozen Foods</span>
+<span class="px-2 py-0.5 text-[10px] font-bold bg-orange-100 text-orange-600 rounded border border-orange-200">Steady</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Panel: Data Table -->
+<div class="lg:col-span-2">
+<div class="rounded-xl border border-[#cfe7d7] dark:border-white/10 overflow-hidden">
+<table class="w-full text-left text-xs">
+<thead class="bg-[#f8fcf9] dark:bg-[#0d1b12] border-b border-[#cfe7d7] dark:border-white/10 uppercase tracking-wider text-[#4c9a66] font-bold">
+<tr>
+<th class="px-4 py-3">Branch Name</th>
+<th class="px-4 py-3">Total Sales</th>
+<th class="px-4 py-3">Credit (Amt)</th>
+<th class="px-4 py-3">Returns</th>
+<th class="px-4 py-3 text-right">Performance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#cfe7d7] dark:divide-white/5">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-3 font-bold text-[#0d1b12] dark:text-white">Downtown Plaza</td>
+<td class="px-4 py-3">$840,200</td>
+<td class="px-4 py-3">$125,000</td>
+<td class="px-4 py-3 text-red-500">0.8%</td>
+<td class="px-4 py-3 text-right">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-3 font-bold text-[#0d1b12] dark:text-white">Green Valley</td>
+<td class="px-4 py-3">$712,400</td>
+<td class="px-4 py-3">$210,000</td>
+<td class="px-4 py-3 text-red-500">1.2%</td>
+<td class="px-4 py-3 text-right">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-3 font-bold text-[#0d1b12] dark:text-white">West Side Mall</td>
+<td class="px-4 py-3">$532,000</td>
+<td class="px-4 py-3">$45,000</td>
+<td class="px-4 py-3 text-red-500">0.5%</td>
+<td class="px-4 py-3 text-right">
+<span class="material-symbols-outlined text-orange-400 text-sm">trending_flat</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-3 font-bold text-[#0d1b12] dark:text-white">Riverside Hub</td>
+<td class="px-4 py-3">$488,100</td>
+<td class="px-4 py-3">$12,000</td>
+<td class="px-4 py-3 text-red-500">2.1%</td>
+<td class="px-4 py-3 text-right">
+<span class="material-symbols-outlined text-red-400 text-sm">trending_down</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-3 font-bold text-[#0d1b12] dark:text-white">North Station</td>
+<td class="px-4 py-3">$412,000</td>
+<td class="px-4 py-3">$98,000</td>
+<td class="px-4 py-3 text-red-500">0.4%</td>
+<td class="px-4 py-3 text-right">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 flex justify-between items-center px-2">
+<span class="text-[10px] text-[#4c9a66] font-medium">Showing 5 of 42 branches</span>
+<div class="flex gap-2">
+<button class="p-1 rounded bg-[#e7f3eb] dark:bg-white/5 text-[#0d1b12] dark:text-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="p-1 rounded bg-primary text-[#0d1b12]">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Alerts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Out of Stock -->
+<div class="bg-white dark:bg-[#1a2e20] rounded-2xl border-l-4 border-l-red-500 border border-[#cfe7d7] dark:border-white/10 shadow-sm p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500">error</span>
+<h3 class="text-sm font-bold text-[#0d1b12] dark:text-white uppercase tracking-wider">Critical Inventory (Out of Stock)</h3>
+</div>
+<span class="text-[10px] font-bold text-red-500 bg-red-100 px-2 py-1 rounded">12 Items</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/30">
+<div>
+<p class="text-xs font-bold text-[#0d1b12] dark:text-white">Whole Organic Milk (2L)</p>
+<p class="text-[10px] text-[#4c9a66]">Branch: Downtown, North</p>
+</div>
+<button class="text-[10px] font-bold text-white bg-red-500 px-3 py-1.5 rounded-lg hover:bg-red-600">Restock Now</button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/30">
+<div>
+<p class="text-xs font-bold text-[#0d1b12] dark:text-white">Hass Avocados (Pack 4)</p>
+<p class="text-[10px] text-[#4c9a66]">Branch: All West Coast</p>
+</div>
+<button class="text-[10px] font-bold text-white bg-red-500 px-3 py-1.5 rounded-lg hover:bg-red-600">Restock Now</button>
+</div>
+</div>
+</div>
+<!-- High Velocity -->
+<div class="bg-white dark:bg-[#1a2e20] rounded-2xl border-l-4 border-l-primary border border-[#cfe7d7] dark:border-white/10 shadow-sm p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<h3 class="text-sm font-bold text-[#0d1b12] dark:text-white uppercase tracking-wider">High Velocity Items</h3>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded">Top Performing</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 dark:bg-primary/5 border border-primary/20">
+<div>
+<p class="text-xs font-bold text-[#0d1b12] dark:text-white">Premium Coffee Beans (1kg)</p>
+<p class="text-[10px] text-[#4c9a66]">250% Target Velocity</p>
+</div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold">
+<span>↑ 40%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 dark:bg-primary/5 border border-primary/20">
+<div>
+<p class="text-xs font-bold text-[#0d1b12] dark:text-white">Bottled Water (24 Pack)</p>
+<p class="text-[10px] text-[#4c9a66]">180% Target Velocity</p>
+</div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold">
+<span>↑ 15%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Staff Performance Footer -->
+<div class="bg-white dark:bg-[#1a2e20] rounded-2xl border border-[#cfe7d7] dark:border-white/10 shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-black text-[#0d1b12] dark:text-white">Enterprise Staff Overview</h3>
+<button class="text-xs font-bold text-primary hover:underline">View Detailed HR Report</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-[#4c9a66] font-bold uppercase tracking-widest">Avg Efficiency</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-black dark:text-white">92%</span>
+<span class="text-[10px] font-bold text-primary mb-1">Optimal</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-[#4c9a66] font-bold uppercase tracking-widest">Attendance</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-black dark:text-white">98.4%</span>
+<span class="text-[10px] font-bold text-primary mb-1">+0.2%</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-[#4c9a66] font-bold uppercase tracking-widest">Top Branch Staff</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-black dark:text-white">Downtown</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-[#4c9a66] font-bold uppercase tracking-widest">Labor Cost/Rev</span>
+<div class="flex items-end gap-2">
+<span class="text-xl font-black dark:text-white">12.5%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KGL Groceries - Executive Analytics &amp; Insights Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .line-chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 0;
+        }
+        .heatmap-cell {
+            transition: opacity 0.2s;
+        }
+        .heatmap-cell:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white min-h-screen flex flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e0e8e2] dark:border-[#223328] bg-white dark:bg-[#152a1c] px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#111813] dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">insights</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">KGL Groceries LTD</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+    <a class="text-sm font-medium hover:text-primary transition-colors text-[#61896f]" href="Dashboard.html">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-[#61896f]" href="Branches.html">Branch Performances</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-[#61896f]" href="Sales.html">Sales</a>
+</nav>
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</header>
+<main class="flex-1 p-6 md:p-10">
+<div class="max-w-[1400px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">LIVE SYSTEM</span>
+<span class="text-[10px] text-[#61896f] font-bold uppercase tracking-widest">Advanced Analytics Platform</span>
+</div>
+<h1 class="text-3xl font-black tracking-tight">Executive Analytics &amp; Insights Hub</h1>
+<p class="text-[#61896f]">Aggregated real-time data visualization across the East African distribution network.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex bg-white dark:bg-[#152a1c] p-1 rounded-lg border border-[#e0e8e2] dark:border-[#223328]">
+<button class="px-3 py-1.5 text-xs font-bold rounded-md hover:bg-[#f0f4f2] dark:hover:bg-[#1c3324] text-[#61896f]">Daily</button>
+<button class="px-3 py-1.5 text-xs font-bold rounded-md hover:bg-[#f0f4f2] dark:hover:bg-[#1c3324] text-[#61896f]">Weekly</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-[#102216] rounded-md">Monthly</button>
+<button class="px-3 py-1.5 text-xs font-bold rounded-md hover:bg-[#f0f4f2] dark:hover:bg-[#1c3324] text-[#61896f]">Yearly</button>
+</div>
+<button class="bg-white dark:bg-[#152a1c] border border-[#e0e8e2] dark:border-[#223328] text-[#111813] dark:text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-[#f0f4f2] dark:hover:bg-[#1c3324] transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                    Advanced Filters
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-[#61896f] uppercase tracking-wider">Credit Recovery Rate</p>
+<span class="material-symbols-outlined text-primary text-lg">payments</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-black">94.2%</h3>
+<span class="text-xs font-bold text-primary">+2.4%</span>
+</div>
+<div class="mt-3 h-1.5 w-full bg-[#f0f4f2] dark:bg-[#1c3324] rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 94%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-[#61896f] uppercase tracking-wider">Inventory Turnover</p>
+<span class="material-symbols-outlined text-orange-500 text-lg">rebase_edit</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-black">12.4x</h3>
+<span class="text-xs font-bold text-primary">Optimal</span>
+</div>
+<p class="text-[10px] text-[#61896f] mt-2">Cycle period: 29.4 Days</p>
+</div>
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-[#61896f] uppercase tracking-wider">Avg. Profit Margin</p>
+<span class="material-symbols-outlined text-blue-500 text-lg">monitoring</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-black">18.5%</h3>
+<span class="text-xs font-bold text-red-500">-0.5%</span>
+</div>
+<p class="text-[10px] text-[#61896f] mt-2">Target: 20%</p>
+</div>
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-[#61896f] uppercase tracking-wider">Branch Engagement</p>
+<span class="material-symbols-outlined text-purple-500 text-lg">hub</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-black">100%</h3>
+<span class="text-xs font-bold text-primary">Active</span>
+</div>
+<p class="text-[10px] text-[#61896f] mt-2">All 14 hubs reporting</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+<div class="lg:col-span-2 bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-black text-lg">Revenue vs. Procurement Costs</h3>
+<p class="text-xs text-[#61896f]">Aggregated financial flow analysis for current period</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold uppercase">Revenue</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-[#61896f]"></span>
+<span class="text-[10px] font-bold uppercase">Procurement</span>
+</div>
+</div>
+</div>
+<div class="relative h-80 w-full mt-4">
+<svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 800 300">
+<line class="dark:stroke-[#223328]" stroke="#e0e8e2" stroke-width="0.5" x1="0" x2="800" y1="50" y2="50"></line>
+<line class="dark:stroke-[#223328]" stroke="#e0e8e2" stroke-width="0.5" x1="0" x2="800" y1="150" y2="150"></line>
+<line class="dark:stroke-[#223328]" stroke="#e0e8e2" stroke-width="0.5" x1="0" x2="800" y1="250" y2="250"></line>
+<path class="line-chart-path" d="M0,250 L100,200 L200,220 L300,100 L400,120 L500,40 L600,80 L700,50 L800,30" fill="none" stroke="#13ec5b" stroke-width="3"></path>
+<path d="M0,280 L100,240 L200,260 L300,180 L400,200 L500,140 L600,170 L700,150 L800,130" fill="none" stroke="#61896f" stroke-dasharray="5,5" stroke-width="3"></path>
+<g class="cursor-pointer group">
+<circle cx="500" cy="40" fill="#13ec5b" r="6"></circle>
+<circle cx="500" cy="40" fill="#13ec5b" opacity="0.2" r="10"></circle>
+<foreignObject class="hidden group-hover:block" height="60" width="120" x="510" y="0">
+<div class="bg-black text-white text-[10px] p-2 rounded shadow-xl border border-primary/30">
+<div class="font-bold">Week 3 Analytics</div>
+<div>Rev: UGX 1.4B</div>
+<div>Proc: UGX 820M</div>
+</div>
+</foreignObject>
+</g>
+</svg>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-[#61896f] uppercase">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="mb-6">
+<h3 class="font-black text-lg">Top 5 Products</h3>
+<p class="text-xs text-[#61896f]">By sales volume distribution</p>
+</div>
+<div class="relative flex items-center justify-center h-52">
+<div class="relative size-44 rounded-full border-[20px] border-[#f0f4f2] dark:border-[#1c3324] flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[20px] border-primary border-r-transparent border-b-transparent border-l-transparent rotate-45"></div>
+<div class="absolute inset-0 rounded-full border-[20px] border-primary/60 border-t-transparent border-r-transparent border-b-transparent rotate-[160deg]"></div>
+<div class="absolute inset-0 rounded-full border-[20px] border-[#61896f] border-t-transparent border-r-transparent border-l-transparent rotate-[240deg]"></div>
+<div class="text-center">
+<span class="text-xl font-black">68%</span>
+<p class="text-[8px] font-bold text-[#61896f] uppercase">Core Grains</p>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-primary"></span> <span>Yellow Maize</span></div>
+<span class="font-bold">34%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-primary/60"></span> <span>Long Grain Rice</span></div>
+<span class="font-bold">22%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-[#61896f]"></span> <span>Soya Beans</span></div>
+<span class="font-bold">18%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-[#344b3c]"></span> <span>Millet Flour</span></div>
+<span class="font-bold">14%</span>
+</div>
+<div class="flex items-center justify-between text-xs text-[#61896f]">
+<div class="flex items-center gap-2"><span class="size-2 rounded-full bg-[#f0f4f2]"></span> <span>Others</span></div>
+<span class="font-bold">12%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-black text-lg">Branch Efficiency Heatmap</h3>
+<p class="text-xs text-[#61896f]">Operational output vs. Overhead costs by day</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[8px] font-bold text-[#61896f] uppercase">Low</span>
+<div class="flex h-2 w-24 bg-gradient-to-r from-primary/10 via-primary/50 to-primary rounded-full"></div>
+<span class="text-[8px] font-bold text-[#61896f] uppercase">High</span>
+</div>
+</div>
+<div class="grid grid-cols-8 gap-1.5">
+<div class="col-span-1"></div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">MON</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">TUE</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">WED</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">THU</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">FRI</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">SAT</div>
+<div class="text-[9px] font-bold text-center text-[#61896f]">SUN</div>
+<div class="text-[10px] font-bold flex items-center">KLA HQ</div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm relative group">
+<div class="hidden group-hover:block absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-black text-white text-[8px] p-1 rounded whitespace-nowrap z-20">98% Efficient</div>
+</div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/80 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/40 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/20 rounded-sm"></div>
+<div class="text-[10px] font-bold flex items-center">MBR N</div>
+<div class="heatmap-cell h-8 bg-primary/60 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/80 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/80 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/90 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/30 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/10 rounded-sm"></div>
+<div class="text-[10px] font-bold flex items-center">GUL H</div>
+<div class="heatmap-cell h-8 bg-primary/40 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/60 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/50 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/70 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/80 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/20 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/10 rounded-sm"></div>
+<div class="text-[10px] font-bold flex items-center">JNJ P</div>
+<div class="heatmap-cell h-8 bg-primary/80 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/70 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/90 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/70 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/20 rounded-sm"></div>
+<div class="heatmap-cell h-8 bg-primary/10 rounded-sm"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<div class="bg-white dark:bg-[#152a1c] p-6 rounded-xl border border-[#e0e8e2] dark:border-[#223328] shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-black text-lg">Sales Volume Histogram</h3>
+<p class="text-xs text-[#61896f]">Distribution of sales by tonnage range (last 30 days)</p>
+</div>
+</div>
+<div class="relative h-48 flex items-end justify-between gap-2 px-2 border-b border-[#e0e8e2] dark:border-[#223328]">
+<div class="flex-1 group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-[#111813] text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">42 Sales</div>
+<div class="w-full bg-primary/20 hover:bg-primary transition-all rounded-t-sm h-[15%]"></div>
+</div>
+<div class="flex-1 group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-[#111813] text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">156 Sales</div>
+<div class="w-full bg-primary/60 hover:bg-primary transition-all rounded-t-sm h-[65%]"></div>
+</div>
+<div class="flex-1 group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-[#111813] text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">245 Sales</div>
+<div class="w-full bg-primary hover:bg-primary/80 transition-all rounded-t-sm h-[100%]"></div>
+</div>
+<div class="flex-1 group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-[#111813] text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">120 Sales</div>
+<div class="w-full bg-primary/20 hover:bg-primary transition-all rounded-t-sm h-[50%]"></div>
+</div>
+<div class="flex-1 group relative">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-[#111813] text-white text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">30 Sales</div>
+<div class="w-full bg-primary/10 hover:bg-primary transition-all rounded-t-sm h-[10%]"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-[#61896f] uppercase">
+<span>0-10T</span>
+<span>10-20T</span>
+<span>20-30T</span>
+<span>30-40T</span>
+<span>40T+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 bg-white dark:bg-[#152a1c] rounded-xl border border-[#e0e8e2] dark:border-[#223328] overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-[#e0e8e2] dark:border-[#223328] flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h3 class="font-black">Global Inventory Velocity</h3>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">View Consolidated Ledger</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-bold text-[#61896f] uppercase bg-[#f8faf9] dark:bg-[#1c3324]">
+<th class="px-6 py-3">Asset Classification</th>
+<th class="px-6 py-3">Total Aggregate Stock</th>
+<th class="px-6 py-3">Turnover Rate</th>
+<th class="px-6 py-3">Projected Replenishment</th>
+<th class="px-6 py-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e0e8e2] dark:divide-[#223328]">
+<tr class="hover:bg-[#f8faf9] dark:hover:bg-[#1c3324]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-sm">Yellow Maize (Premium)</div>
+<div class="text-[10px] text-[#61896f]">Category: Cereals</div>
+</td>
+<td class="px-6 py-4 text-sm">24,520 Bags</td>
+<td class="px-6 py-4 text-sm">14.2/mo</td>
+<td class="px-6 py-4 text-sm font-mono text-primary">In 12 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">Optimal Velocity</span>
+</td>
+</tr>
+<tr class="hover:bg-[#f8faf9] dark:hover:bg-[#1c3324]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-sm">Long Grain Rice</div>
+<div class="text-[10px] text-[#61896f]">Category: Grains</div>
+</td>
+<td class="px-6 py-4 text-sm">12,120 Bags</td>
+<td class="px-6 py-4 text-sm">8.5/mo</td>
+<td class="px-6 py-4 text-sm font-mono text-primary">In 4 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-orange-500/10 text-orange-500 text-[10px] font-bold rounded uppercase">Critical Restock</span>
+</td>
+</tr>
+<tr class="hover:bg-[#f8faf9] dark:hover:bg-[#1c3324]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-sm">Red Kidney Beans</div>
+<div class="text-[10px] text-[#61896f]">Category: Legumes</div>
+</td>
+<td class="px-6 py-4 text-sm">48,200 Bags</td>
+<td class="px-6 py-4 text-sm">4.1/mo</td>
+<td class="px-6 py-4 text-sm font-mono text-primary">In 45 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase">High Surplus</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-[#e0e8e2] dark:border-[#223328] bg-white dark:bg-[#152a1c] px-6 py-4">
+<div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-[#61896f] font-bold uppercase tracking-widest">
+            KGL Groceries LTD • Executive Analytics Hub • v2.5.0-Enterprise
+        </p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 text-[10px] font-bold text-[#61896f]">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span> SYSTEM STATUS: ONLINE
+            </span>
+<span class="text-[10px] text-[#61896f] font-bold uppercase">Data Aggregation: Regional HQ Clusters</span>
+</div>
+</div>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

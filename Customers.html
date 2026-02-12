@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Profiles &amp; Purchase History | KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-solid border-[#dbe6df] dark:border-white/10 px-4 md:px-10 lg:px-40 py-3">
+<div class="flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#111813] dark:text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.1739 20.1739L27.8261 5.82609C29.1366 7.13663 28.3989 10.1876 26.2002 13.7654C24.8538 15.9564 22.9595 18.3449 20.6522 20.6522C18.3449 22.9595 15.9564 24.8538 13.7654 26.2002C10.1876 28.3989 7.13663 29.1366 5.82609 27.8261L20.1739 42.1739C21.4845 43.4845 24.5355 42.7467 28.1133 40.548C30.3042 39.2016 32.6927 37.3073 35 35C37.3073 32.6927 39.2016 30.3042 40.548 28.1133C42.7467 24.5355 43.4845 21.4845 42.1739 20.1739Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">KGL Groceries LTD</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#111813] dark:text-white/70 hover:text-primary text-sm font-medium leading-normal transition-colors" href="Dashboard.html">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal transition-colors border-b-2 border-primary" href="/Customers.html">Customers</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#61896f] flex border-none bg-[#f0f4f2] dark:bg-white/5 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111813] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f4f2] dark:bg-white/5 h-full placeholder:text-[#61896f] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal" placeholder="Search customers..." value="">
+</div>
+</label>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="px-4 md:px-10 lg:px-40 py-8 flex flex-col gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-[#111813] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Customer Directory</h1>
+<p class="text-[#61896f] dark:text-white/60 text-base font-normal leading-normal">Manage customer relationships and analyze purchase behavior across all branches.</p>
+</div>
+</div>
+<!-- Filters & Chips -->
+<div class="flex gap-3 overflow-x-auto hide-scrollbar py-2">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-background-dark px-4 font-semibold">
+<span>All Customers</span>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-white/5 border border-[#dbe6df] dark:border-white/10 px-4 text-sm font-medium">
+<span>High Spenders</span>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-white/5 border border-[#dbe6df] dark:border-white/10 px-4 text-sm font-medium">
+<span>New This Month</span>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-white/5 border border-[#dbe6df] dark:border-white/10 px-4 text-sm font-medium">
+<span>Inactive</span>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-white/5 border border-[#dbe6df] dark:border-white/10 px-4 text-sm font-medium ml-auto">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span>More Filters</span>
+</button>
+</div>
+<!-- Table Container -->
+<div class="flex flex-col lg:flex-row gap-6 relative">
+<!-- Main Directory Table -->
+<div class="flex-1 overflow-hidden rounded-xl border border-[#dbe6df] dark:border-white/10 bg-white dark:bg-white/5 shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f0f4f2] dark:bg-white/10 text-[#111813] dark:text-white uppercase text-xs font-bold tracking-wider">
+<th class="px-6 py-4">Customer Name</th>
+<th class="px-6 py-4">Contact Details</th>
+<th class="px-6 py-4">Primary Address</th>
+<th class="px-6 py-4">NIN</th>
+<th class="px-6 py-4 text-right">Total Lifetime Spend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe6df] dark:divide-white/10">
+<!-- Row 1: Active Row for Demo -->
+<tr class="hover:bg-primary/5 cursor-pointer bg-primary/10 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">CO</div>
+<div>
+<div class="font-bold text-[#111813] dark:text-white">Chidi Okoro</div>
+<div class="text-xs text-[#61896f] dark:text-white/40">Member since 2022</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">+234 801 234 5678</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">12 Lagos Way, VI</td>
+<td class="px-6 py-4">
+<span class="bg-[#f0f4f2] dark:bg-white/10 px-3 py-1 rounded text-xs font-mono">12345678901</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-black text-primary text-lg">₦450,000</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 cursor-pointer transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-[#f0f4f2] dark:bg-white/10 flex items-center justify-center text-[#61896f] font-bold">AY</div>
+<div>
+<div class="font-bold text-[#111813] dark:text-white">Amina Yusuf</div>
+<div class="text-xs text-[#61896f] dark:text-white/40">Member since 2023</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">+234 802 345 6789</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">45 Garki Rd, Abuja</td>
+<td class="px-6 py-4">
+<span class="bg-[#f0f4f2] dark:bg-white/10 px-3 py-1 rounded text-xs font-mono">23456789012</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-bold text-[#111813] dark:text-white">₦210,500</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 cursor-pointer transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-[#f0f4f2] dark:bg-white/10 flex items-center justify-center text-[#61896f] font-bold">OA</div>
+<div>
+<div class="font-bold text-[#111813] dark:text-white">Oluwaseun Adeyemi</div>
+<div class="text-xs text-[#61896f] dark:text-white/40">Member since 2021</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">+234 803 456 7890</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">78 Ring Rd, Ibadan</td>
+<td class="px-6 py-4">
+<span class="bg-[#f0f4f2] dark:bg-white/10 px-3 py-1 rounded text-xs font-mono">34567890123</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-bold text-[#111813] dark:text-white">₦89,200</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 cursor-pointer transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-[#f0f4f2] dark:bg-white/10 flex items-center justify-center text-[#61896f] font-bold">BE</div>
+<div>
+<div class="font-bold text-[#111813] dark:text-white">Blessing Etim</div>
+<div class="text-xs text-[#61896f] dark:text-white/40">VIP Customer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">+234 804 567 8901</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">22 Port Harcourt St</td>
+<td class="px-6 py-4">
+<span class="bg-[#f0f4f2] dark:bg-white/10 px-3 py-1 rounded text-xs font-mono">45678901234</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-black text-primary text-lg">₦1,200,000</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 cursor-pointer transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-[#f0f4f2] dark:bg-white/10 flex items-center justify-center text-[#61896f] font-bold">MI</div>
+<div>
+<div class="font-bold text-[#111813] dark:text-white">Musa Ibrahim</div>
+<div class="text-xs text-[#61896f] dark:text-white/40">Member since 2024</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">+234 805 678 9012</td>
+<td class="px-6 py-4 text-sm text-[#61896f] dark:text-white/70">10 Kano Crescent</td>
+<td class="px-6 py-4">
+<span class="bg-[#f0f4f2] dark:bg-white/10 px-3 py-1 rounded text-xs font-mono">56789012345</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-bold text-[#111813] dark:text-white">₦35,000</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-[#dbe6df] dark:border-white/10 flex items-center justify-between">
+<p class="text-sm text-[#61896f] dark:text-white/40">Showing 5 of 1,248 customers</p>
+<div class="flex gap-2">
+<button class="p-2 border border-[#dbe6df] dark:border-white/10 rounded hover:bg-[#f0f4f2] dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-2 border border-[#dbe6df] dark:border-white/10 rounded hover:bg-[#f0f4f2] dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Profile Detail Slide-over (Right Side) -->
+<aside class="w-full lg:w-[420px] shrink-0 bg-white dark:bg-background-dark border border-[#dbe6df] dark:border-white/10 rounded-xl shadow-xl flex flex-col h-[calc(100vh-280px)] sticky top-28 overflow-hidden">
+<!-- Header Profile Card -->
+<div class="p-6 border-b border-[#dbe6df] dark:border-white/10 bg-gradient-to-br from-white to-[#f6f8f6] dark:from-background-dark dark:to-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="size-20 rounded-xl bg-primary/20 border-2 border-primary overflow-hidden" data-alt="Customer avatar high quality photo">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi3nlokNgF3ZWY4VQk1GUec4hVY5WdbMBE5yO4Tr7rZOSbEVLJ0DrWvaE_ssFmVYRMVF18nIY2xhiFyjLUEUYtBAe-efrTD1BOVULeQzwPMUb1iZ9uCjmm-WUocktyY1fCnxXZ3LYViTy9R8X09VJ-96WW_PM12acgjcx8k6ixhtZaXsbOBVeXrcrffiYTVFyzIc1tJooF9d5YVWSZAnXVJTyDdXsDcsSGMEORN1_8yNblYeSF05_y4Bliq99fonu9xSSYYTXXnec"/>
+</div>
+<div class="flex gap-2">
+<button class="size-9 rounded-lg border border-[#dbe6df] dark:border-white/10 flex items-center justify-center text-[#61896f] dark:text-white/60 hover:bg-white transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-9 rounded-lg border border-[#dbe6df] dark:border-white/10 flex items-center justify-center text-[#61896f] dark:text-white/60 hover:bg-white transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<h2 class="text-2xl font-black text-[#111813] dark:text-white">Chidi Okoro</h2>
+<p class="text-sm text-[#61896f] dark:text-white/60 mb-2">chidi.okoro@example.com</p>
+<div class="flex items-center gap-2">
+<span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Gold Member</span>
+<span class="bg-[#f0f4f2] dark:bg-white/10 text-[#61896f] dark:text-white/40 px-2 py-0.5 rounded text-[10px] font-mono">NIN: 12345678901</span>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-3 divide-x divide-[#dbe6df] dark:divide-white/10 border-b border-[#dbe6df] dark:border-white/10 bg-white dark:bg-white/5">
+<div class="p-4 flex flex-col items-center text-center">
+<p class="text-[10px] uppercase font-bold text-[#61896f] dark:text-white/40 mb-1">Items</p>
+<p class="text-lg font-black text-[#111813] dark:text-white">342</p>
+</div>
+<div class="p-4 flex flex-col items-center text-center">
+<p class="text-[10px] uppercase font-bold text-[#61896f] dark:text-white/40 mb-1">Orders</p>
+<p class="text-lg font-black text-[#111813] dark:text-white">84</p>
+</div>
+<div class="p-4 flex flex-col items-center text-center">
+<p class="text-[10px] uppercase font-bold text-[#61896f] dark:text-white/40 mb-1">Avg Spend</p>
+<p class="text-lg font-black text-[#111813] dark:text-white">₦5.3k</p>
+</div>
+</div>
+<!-- Transaction History -->
+<div class="flex-1 overflow-y-auto p-6 bg-white dark:bg-background-dark">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-[#111813] dark:text-white">Transaction History</h3>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item -->
+<div class="flex gap-4 p-3 rounded-lg border border-transparent hover:border-[#dbe6df] dark:hover:border-white/10 hover:bg-[#f6f8f6] dark:hover:bg-white/5 transition-all">
+<div class="size-10 shrink-0 bg-primary/20 text-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">shopping_basket</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="font-bold text-sm truncate">5kg Basmati Rice + 3 items</p>
+<p class="text-sm font-black text-[#111813] dark:text-white">₦12,450</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<p class="text-[11px] text-[#61896f] dark:text-white/40">Today at 10:45 AM • Terminal 4</p>
+<span class="text-[10px] text-green-600 font-bold">COMPLETED</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg border border-transparent hover:border-[#dbe6df] dark:hover:border-white/10 hover:bg-[#f6f8f6] dark:hover:bg-white/5 transition-all">
+<div class="size-10 shrink-0 bg-primary/20 text-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">liquor</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="font-bold text-sm truncate">Premium Vegetable Oil 5L</p>
+<p class="text-sm font-black text-[#111813] dark:text-white">₦8,200</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<p class="text-[11px] text-[#61896f] dark:text-white/40">Nov 12, 2024 at 03:22 PM</p>
+<span class="text-[10px] text-green-600 font-bold">COMPLETED</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg border border-transparent hover:border-[#dbe6df] dark:hover:border-white/10 hover:bg-[#f6f8f6] dark:hover:bg-white/5 transition-all opacity-70">
+<div class="size-10 shrink-0 bg-[#f0f4f2] dark:bg-white/10 text-[#61896f] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="font-bold text-sm truncate">Monthly Grocery Restock</p>
+<p class="text-sm font-black text-[#111813] dark:text-white">₦42,100</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<p class="text-[11px] text-[#61896f] dark:text-white/40">Oct 30, 2024 at 11:15 AM</p>
+<span class="text-[10px] text-[#61896f] dark:text-white/40 font-bold">ARCHIVED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="p-4 bg-[#f6f8f6] dark:bg-white/5 border-t border-[#dbe6df] dark:border-white/10 flex gap-3">
+<button class="flex-1 bg-white dark:bg-background-dark border border-[#dbe6df] dark:border-white/10 py-2 rounded font-bold text-xs hover:bg-gray-50 transition-colors">EXPORT HISTORY</button>
+<button class="flex-1 bg-primary text-background-dark py-2 rounded font-black text-xs hover:opacity-90 transition-opacity">CREATE NEW ORDER</button>
+</div>
+</aside>
+</div>
+</main>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

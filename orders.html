@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Management &amp; Fulfillment Hub | KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cfd7e7;
+            border-radius: 10px;
+        }
+        #order-drawer-toggle:checked ~ #order-drawer {
+            transform: translateX(0);
+        }
+        #order-drawer-toggle:checked ~ #drawer-overlay {
+            display: block;
+        }
+        #create-order-toggle:checked ~ #create-order-modal {
+            display: flex;
+        }
+        #profile-menu-toggle:checked ~ #profile-menu {
+            display: block;
+        }
+        .order-card { display: block; }
+        #tab-urgent:checked ~ main .order-card:not(.urgent) { display: none; }
+        #tab-wholesale:checked ~ main .order-card:not(.wholesale) { display: none; }
+        #tab-all:checked ~ main .order-card { display: block; }
+        #filter-accepted:checked ~ main .order-card:not(.accepted) { display: none; }
+        #filter-pending:checked ~ main .order-card:not(.pending) { display: none; }
+        #filter-rejected:checked ~ main .order-card:not(.rejected) { display: none; }
+        #filter-completed:checked ~ main .order-card:not(.completed) { display: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-slate-200 antialiased font-display h-screen overflow-hidden">
+<input class="hidden" id="order-drawer-toggle" type="checkbox"/>
+<input class="hidden" id="create-order-toggle" type="checkbox"/>
+<input class="hidden" id="profile-menu-toggle" type="checkbox"/>
+<input checked="" class="hidden" id="tab-all" name="filter-tabs" type="radio"/>
+<input class="hidden" id="tab-urgent" name="filter-tabs" type="radio"/>
+<input class="hidden" id="tab-wholesale" name="filter-tabs" type="radio"/>
+<input checked="" class="hidden" id="filter-pending" name="sidebar-filters" type="radio"/>
+<input class="hidden" id="filter-accepted" name="sidebar-filters" type="radio"/>
+<input class="hidden" id="filter-rejected" name="sidebar-filters" type="radio"/>
+<input class="hidden" id="filter-completed" name="sidebar-filters" type="radio"/>
+<div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden" id="drawer-overlay" onclick="document.getElementById('order-drawer-toggle').checked = false"></div>
+<div class="flex h-screen overflow-hidden relative">
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-[#cfd7e7] dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-6 flex flex-col gap-6 h-full">
+<div class="flex items-center gap-3">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-sm font-bold leading-none">KGL Groceries LTD</h1>
+<p class="text-xs text-[#4c669a] mt-1">Fulfillment Hub</p>
+</div>
+</div>
+<div class="relative">
+<label class="flex items-center w-full bg-[#e7ebf3] dark:bg-slate-800 rounded-lg px-3 py-2 border border-transparent focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-[#4c669a] text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-[#4c669a] py-0" placeholder="Search orders..." type="text"/>
+</label>
+</div>
+<nav class="flex flex-col gap-1 grow">
+<p class="text-[10px] font-bold text-[#4c669a] uppercase tracking-wider mb-2 px-3">Order Status</p>
+<label class="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group has-[:checked]:bg-primary/10 has-[:checked]:text-primary hover:bg-slate-50 dark:hover:bg-slate-800" for="filter-pending">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+<span class="text-sm font-semibold">Pending</span>
+</div>
+<span class="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full">12</span>
+</label>
+<label class="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group has-[:checked]:bg-primary/10 has-[:checked]:text-primary hover:bg-slate-50 dark:hover:bg-slate-800" for="filter-accepted">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-sm font-semibold">Accepted</span>
+</div>
+<span class="bg-[#cfd7e7] dark:bg-slate-700 text-[#0d121b] dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full">45</span>
+</label>
+<label class="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group has-[:checked]:bg-primary/10 has-[:checked]:text-primary hover:bg-slate-50 dark:hover:bg-slate-800" for="filter-rejected">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+<span class="text-sm font-semibold">Rejected</span>
+</div>
+</label>
+<label class="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group has-[:checked]:bg-primary/10 has-[:checked]:text-primary hover:bg-slate-50 dark:hover:bg-slate-800" for="filter-completed">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+<span class="text-sm font-semibold">Completed</span>
+</div>
+</label>
+</nav>
+<div class="pt-6 border-t border-[#cfd7e7] dark:border-slate-800 relative">
+<label class="flex items-center gap-3 cursor-pointer p-2 -m-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" for="profile-menu-toggle">
+<div class="size-9 rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOmoTfdtotlT7CAmjr9rSFy7eX7sJ1XViMW0BYeF1LkBdxm_D03MkuT3JTdzwH2IfMcqxmoBQKOu5YqyQrIGpfPmUU5yJzodN_Et95CgZLwFnwn7FkqejhZ-pjGrl-K-CK8mX4gQeldmSM4wi8pd8U2jxI6ZbXJrUZoOnviR4tVirbzkYiZ8UacwjTur0MllQojZU2bTsinRytUBkkTGs84ysii9oVsv2Slq2R6EbPKXNTr0al7iWBXFoemFFRDUJ9UgZOkLMx1Yc');"></div>
+<div class="flex flex-col">
+<p class="text-xs font-bold leading-none">Sarah Johnson</p>
+<p class="text-[10px] text-[#4c669a] mt-0.5">Fleet Manager</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-[#4c669a] text-[18px]">expand_more</span>
+</label>
+<div class="absolute bottom-16 left-0 w-full bg-white dark:bg-slate-900 border border-[#cfd7e7] dark:border-slate-800 rounded-lg shadow-xl hidden z-50 overflow-hidden" id="profile-menu">
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">account_circle</span> Profile Settings
+                        </a>
+<div class="h-px bg-[#cfd7e7] dark:bg-slate-800"></div>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span> Sign Out
+                        </a>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden">
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-[#cfd7e7] dark:border-slate-800 flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold">Active Orders</h2>
+<div class="h-4 w-px bg-[#cfd7e7] dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-2">
+<label class="text-sm font-bold px-4 py-5 cursor-pointer border-b-2 transition-all border-transparent text-[#4c669a] has-[:checked]:border-primary has-[:checked]:text-primary has-[:checked]:-mb-[2px]" for="tab-all">
+<input checked="" class="hidden" name="tabs" type="radio"/> All Pending
+                        </label>
+<label class="text-sm font-bold px-4 py-5 cursor-pointer border-b-2 transition-all border-transparent text-[#4c669a] has-[:checked]:border-primary has-[:checked]:text-primary has-[:checked]:-mb-[2px]" for="tab-urgent">
+<input class="hidden" name="tabs" type="radio"/> Urgent
+                        </label>
+<label class="text-sm font-bold px-4 py-5 cursor-pointer border-b-2 transition-all border-transparent text-[#4c669a] has-[:checked]:border-primary has-[:checked]:text-primary has-[:checked]:-mb-[2px]" for="tab-wholesale">
+<input class="hidden" name="tabs" type="radio"/> Wholesale
+                        </label>
+</div>
+</div>
+<label class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-sm" for="create-order-toggle">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Create New Order
+                </label>
+</header>
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark custom-scrollbar">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+<div class="order-card pending bg-white dark:bg-slate-900 rounded-xl border border-[#cfd7e7] dark:border-slate-800 p-5 hover:shadow-lg transition-all group relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary/20 bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjtYzELOII1PkuiobhU11sa_GlUf5QE9F4NJ-pzKTfIYlIzArJXEaECAjvBHYE1WpvkQUfGPi9qHLhXeuPeEjp30OsInTYYxVtnsc4RdLBBHUNSI7Vtz-ORgfwFwJOokRBrBG60Xe2-Phl0vc5hKTJHqLM0SKjiT9HYD-iOf_-fTiCESdqq4zj9q0F17mHF4mbNs3OwzTM0CAvcKO_T2F7X5oPWcySAvB11OQkFJdiXwKoaUZ9aDwxg3EDA97T7rnh6-pTcPOfuls');"></div>
+<div>
+<h3 class="text-sm font-bold">John Doe</h3>
+<p class="text-[10px] text-[#4c669a] font-medium">ORD-7721</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pending</span>
+</div>
+<div class="space-y-3 mb-5 text-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Date</span>
+<span class="font-medium">Oct 24, 2023</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Items</span>
+<span class="font-medium">12 Units</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Total</span>
+<span class="font-bold text-primary">$450.00</span>
+</div>
+</div>
+<label class="block w-full text-center py-2.5 rounded-lg border border-primary text-primary text-xs font-bold hover:bg-primary hover:text-white transition-all cursor-pointer" for="order-drawer-toggle">
+                            View Details
+                        </label>
+</div>
+<div class="order-card urgent pending bg-white dark:bg-slate-900 rounded-xl border border-[#cfd7e7] dark:border-slate-800 p-5 hover:shadow-lg transition-all group relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary/20 bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfLoGkVHd3KJoTdrbU7fr9e0f92p5c5I02Uhq3brex2dmMLxLFmHpV-nJts4s7i9f2mbok2w3gaGJbuAX3luR6ZwErrJslxZ7ba36jYz0sT0AtV4OPM4kxlMRoYF_IoIVCi6dBA1QXWdLkt1uSFF1Q8c7N-SHn5Xrvo0osKh1KwinE7GT4b3wU7LNqjkl45yyy7qwq2D_4gGX1pHe1TN1Ve2XAtpszFvzPJDMXUGO0206A-TnAinEJCPqXQD6Q1--HCBAwLln2NbI');"></div>
+<div>
+<h3 class="text-sm font-bold">Sarah Smith</h3>
+<p class="text-[10px] text-[#4c669a] font-medium">ORD-7722</p>
+</div>
+</div>
+<span class="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Urgent</span>
+</div>
+<div class="space-y-3 mb-5 text-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Date</span>
+<span class="font-medium">Oct 24, 2023</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Items</span>
+<span class="font-medium">5 Units</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Total</span>
+<span class="font-bold text-primary">$120.00</span>
+</div>
+</div>
+<label class="block w-full text-center py-2.5 rounded-lg border border-primary text-primary text-xs font-bold hover:bg-primary hover:text-white transition-all cursor-pointer" for="order-drawer-toggle">
+                            View Details
+                        </label>
+</div>
+<div class="order-card wholesale pending bg-white dark:bg-slate-900 rounded-xl border border-[#cfd7e7] dark:border-slate-800 p-5 hover:shadow-lg transition-all group relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary/20 bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3SMQbTmenxT0DVr22Pj94PqfMkjs65zBYiyAv6ZNoYpX0-HD1B4l_nBQm63PBKIxE0r07MLDcfdstEjxIMTeSk1VQ9pzm-LWGrIrEmG4jA-QAXsCbHKvY0CNsc3CYKtGUVytKYEAtyOsjcJZWJJq73h8SX6zGLQpoKkVs9QHpsqmgsLR66LnKFBp5bDppRj5HiIrPPasz3GgWRju_hg1xMhMxusDVRvqHXnfsX94BpYXOvx4gaslOMe1oNwZeheVJ_p_AQGMkIxQ');"></div>
+<div>
+<h3 class="text-sm font-bold">Mike Ross</h3>
+<p class="text-[10px] text-[#4c669a] font-medium">ORD-7723</p>
+</div>
+</div>
+<span class="bg-primary/10 text-primary dark:bg-primary/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Wholesale</span>
+</div>
+<div class="space-y-3 mb-5 text-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Date</span>
+<span class="font-medium">Oct 23, 2023</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Items</span>
+<span class="font-medium">22 Units</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Total</span>
+<span class="font-bold text-primary">$1,100.00</span>
+</div>
+</div>
+<label class="block w-full text-center py-2.5 rounded-lg border border-primary text-primary text-xs font-bold hover:bg-primary hover:text-white transition-all cursor-pointer" for="order-drawer-toggle">
+                            View Details
+                        </label>
+</div>
+<div class="order-card pending bg-white dark:bg-slate-900 rounded-xl border border-[#cfd7e7] dark:border-slate-800 p-5 hover:shadow-lg transition-all group relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary/20 bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB3m3MaRM9RLv1EaZ6D70y1nr3oF3ds4Dmk9SRKBIk49rhrEE4P3-jz3h_Vxgc1oyV6JkfLNGYVOHJMo4IBU2wbv_u6JhDrHze3w5YFfaPR9-TaTBo-I-ErRuY6Iqdw9BkVTZGvd-2ckeCi1P7CzKLWy74D4H19S7WCjVEVGf6v9mPa1tJtXXp3_G7VBKD1MZwSTA258x2iynPEHLpoCr0_4vaE6b4tYOonR-Xv3hJbpE_-TkHyq1gl70SFte1mFHnbJWy7TZ2SiLI');"></div>
+<div>
+<h3 class="text-sm font-bold">Harvey Specter</h3>
+<p class="text-[10px] text-[#4c669a] font-medium">ORD-7724</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pending</span>
+</div>
+<div class="space-y-3 mb-5 text-sm">
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Date</span>
+<span class="font-medium">Oct 23, 2023</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Items</span>
+<span class="font-medium">8 Units</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[#4c669a]">Total</span>
+<span class="font-bold text-primary">$340.00</span>
+</div>
+</div>
+<label class="block w-full text-center py-2.5 rounded-lg border border-primary text-primary text-xs font-bold hover:bg-primary hover:text-white transition-all cursor-pointer" for="order-drawer-toggle">
+                            View Details
+                        </label>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed right-0 top-0 h-full w-full max-w-xl bg-white dark:bg-slate-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-[#cfd7e7] dark:border-slate-800" id="order-drawer">
+<header class="px-6 py-5 border-b border-[#cfd7e7] dark:border-slate-800 flex justify-between items-center shrink-0">
+<div class="flex items-center gap-4">
+<h3 class="text-lg font-extrabold flex items-center gap-3">
+                        Order <span class="text-primary">#ORD-7721</span>
+</h3>
+<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded uppercase">Awaiting Acceptance</span>
+</div>
+<label class="size-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer" for="order-drawer-toggle">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</label>
+</header>
+<div class="flex-1 overflow-y-auto px-6 py-6 custom-scrollbar">
+<div class="grid grid-cols-1 gap-6 mb-8">
+<div class="bg-[#f8f9fc] dark:bg-slate-800/50 p-4 rounded-xl">
+<h4 class="text-[11px] font-bold text-[#4c669a] uppercase tracking-wider mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">person</span> Client Details
+                        </h4>
+<div class="flex items-start gap-4">
+<div class="size-14 rounded-lg bg-center bg-cover border border-white" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQd1EVy7IM6_f-pjM9IlVs6Nw51N63UCb0RZGBtssWEIfXym9YMKl3VxFtO3zgZTkaLLFrSw1m-4yFywiy9A0dvExAj1T2xe5yvOztBngQkwgHdDIU63mnAG4JmV2e5JP5nOqozqtnPOhRac1kZ_oNr-niuH9ysfVBpnoEq5jy6kseCiEB68IQmDdBaTwCPRR10NTpWDaJ4hIE-x8ngWmv_gwdss3rgIO387XJL-YJlrJXBSVBLeD2NySdfpmJ_1y1UT1DAqaFPGo');"></div>
+<div class="space-y-1">
+<p class="text-sm font-bold">John Doe</p>
+<p class="text-xs text-[#4c669a]">+1 (555) 012-3456</p>
+<p class="text-xs text-[#4c669a] leading-relaxed">456 Maple Avenue, Apt 4B, Springfield, IL 62704</p>
+</div>
+</div>
+</div>
+<div class="bg-[#f8f9fc] dark:bg-slate-800/50 p-4 rounded-xl">
+<h4 class="text-[11px] font-bold text-[#4c669a] uppercase tracking-wider mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">support_agent</span> Assigned Agent
+                        </h4>
+<div class="flex items-start gap-4">
+<div class="size-14 rounded-lg bg-center bg-cover border border-white" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBy_0SUI2B6cogQLB6hLCHCHHuOp60nPz2w1LPI0RRbj2B3m1JPW-2cZAvLUSKF1phRHEpP1gyds6lWLuvhY46goEprf8dfDNndIQYdgSayNc3oPaYfmghgwIYvXWxipKtUCGHrlPDIcjfC1XlYmJFDu656VCnY5vEGu_GX8B6kx_JwsxZZwI_Q1TlLrt4q5WaxWOV3CAXlwT63S74RKKHSkM6ZEUVPyJojsLFJKcm1Gjs2vazJ3s9BnQ0lLAIRxet3jMYEkTFNruA');"></div>
+<div class="space-y-1">
+<p class="text-sm font-bold">Marcus Thorne</p>
+<p class="text-xs text-[#4c669a]">marcus.t@kgl-groceries.com</p>
+<p class="text-xs text-primary font-bold">Fleet Team A</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<div class="flex justify-between items-end mb-2">
+<h4 class="text-[11px] font-bold text-[#4c669a] uppercase tracking-wider">Fulfillment Timeline</h4>
+<span class="text-[11px] font-bold text-orange-600 bg-orange-50 dark:bg-orange-900/20 px-2 py-0.5 rounded">
+                            Auto-deletion in 4 days
+                        </span>
+</div>
+<div class="h-2 w-full bg-[#e7ebf3] dark:bg-slate-800 rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 70%;"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] text-[#4c669a] font-medium">Accepted Oct 10</span>
+<span class="text-[10px] text-[#4c669a] font-medium">Deadline Oct 24</span>
+</div>
+</div>
+<div class="mb-8">
+<h4 class="text-[11px] font-bold text-[#4c669a] uppercase tracking-wider mb-4">Order Items (12)</h4>
+<div class="border border-[#cfd7e7] dark:border-slate-800 rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#f8f9fc] dark:bg-slate-800/80 text-[11px] font-bold text-[#4c669a] uppercase">
+<tr>
+<th class="px-4 py-3">Product</th>
+<th class="px-4 py-3">Qty</th>
+<th class="px-4 py-3 text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#cfd7e7] dark:divide-slate-800">
+<tr>
+<td class="px-4 py-3 flex items-center gap-3">
+<div class="size-10 rounded bg-[#e7ebf3] bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1GwQdEz53GHYIhxtZQbUhs5S0M0_RjjJbBCtXF2ChSCgssDJM-vHcct4qEhQOSfjHDqabQ0mIjewhmNv2jEjGlretptnb4c5phB3bC5X-Xwr8mlM_0KiPtXZ_1FbTOedPybY_1jdWYqEp-YLqIQ0zWTUxgk51rO8OijWb300Unot7bgcrNK76XxAWFhWfVfs0diic8NKviDMCb-IrjTa6h7HTU0glaq7T5bKFf9oK6GGJlVUWJOipm76NQXompoLyjXpKbI4oEvw');"></div>
+<span class="text-sm font-semibold">Organic Whole Milk 1L</span>
+</td>
+<td class="px-4 py-3 text-sm">4</td>
+<td class="px-4 py-3 text-sm font-bold text-right">$18.00</td>
+</tr>
+<tr>
+<td class="px-4 py-3 flex items-center gap-3">
+<div class="size-10 rounded bg-[#e7ebf3] bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDA63mzPoHLgtic6IzYdXhnHG3mp1c4cmGzMxhbAAzZzlr073c5tYKB1iFIIgyPpDHkTSO_BFd7_ZvQcm9NiSU6_GFFmAeRUHDF251guv1s8X1YqVOYSFCc_ZSra5BSJX05Fqq0BrzgP5mf0jvutjtpBEVCCfc0ieyK8objfNWFsBN4CkC1Ux40itmr2Y4U3n9uuWfI8iztF1Bma6D4QrooZyak-DFw_-gI4lVfWFjPDiR_BHw1P9J7atsJSKfhvNC_bYreKMgJjw4');"></div>
+<span class="text-sm font-semibold">Fresh Hass Avocados</span>
+</td>
+<td class="px-4 py-3 text-sm">2</td>
+<td class="px-4 py-3 text-sm font-bold text-right">$12.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="p-5 border-2 border-dashed border-[#cfd7e7] dark:border-slate-800 rounded-xl space-y-4">
+<label class="flex items-center gap-4 cursor-pointer group">
+<input class="size-5 rounded border-[#cfd7e7] text-primary focus:ring-primary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold group-hover:text-primary transition-colors">Payment Received</span>
+<span class="text-[10px] text-[#4c669a]">Verify transaction ID or cash collection</span>
+</div>
+</label>
+<label class="flex items-center gap-4 cursor-pointer group">
+<input class="size-5 rounded border-[#cfd7e7] text-primary focus:ring-primary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold group-hover:text-primary transition-colors">Items Delivered</span>
+<span class="text-[10px] text-[#4c669a]">Confirm physical drop-off &amp; signature</span>
+</div>
+</label>
+</div>
+</div>
+<footer class="px-6 py-5 border-t border-[#cfd7e7] dark:border-slate-800 bg-[#f8f9fc] dark:bg-slate-900 flex flex-col gap-3 shrink-0">
+<div class="flex items-center gap-3">
+<button class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                        Accept Order
+                    </button>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white py-2.5 rounded-lg text-sm font-bold transition-all shadow-md">
+                        Finalize
+                    </button>
+</div>
+<button class="text-red-600 hover:text-red-700 font-bold text-sm flex items-center justify-center gap-1.5 transition-colors py-2">
+<span class="material-symbols-outlined text-[20px]">block</span>
+                    Reject Order
+                </button>
+</footer>
+</div>
+<div class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" id="create-order-modal">
+<div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<header class="px-6 py-5 border-b border-[#cfd7e7] dark:border-slate-800 flex justify-between items-center shrink-0">
+<h3 class="text-xl font-bold">Create New Order</h3>
+<label class="size-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer transition-colors" for="create-order-toggle">
+<span class="material-symbols-outlined">close</span>
+</label>
+</header>
+<form class="p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1">
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-[#4c669a] uppercase tracking-wider">Client Selection</label>
+<select class="w-full rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm h-10 px-3">
+<option disabled="" selected="" value="">Select an existing client...</option>
+<option>John Doe (ORD-7721)</option>
+<option>Sarah Smith (ORD-7722)</option>
+<option>Mike Ross (ORD-7723)</option>
+<option>Harvey Specter (ORD-7724)</option>
+<option>+ Add New Client</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-[#4c669a] uppercase tracking-wider">Product List</label>
+<div class="space-y-2">
+<div class="flex gap-3">
+<select class="flex-1 rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm h-10 px-3">
+<option disabled="" selected="" value="">Select product...</option>
+<option>Organic Whole Milk 1L</option>
+<option>Fresh Hass Avocados</option>
+<option>Artisan Sourdough Bread</option>
+<option>Large Grade A Eggs (12pk)</option>
+</select>
+<input class="w-24 rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm h-10 px-3" min="1" placeholder="Qty" type="number" value="1"/>
+<button class="size-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-red-50 hover:text-red-500 rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<button class="text-primary text-xs font-bold flex items-center gap-1.5 hover:underline" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add another item
+                                </button>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-[#4c669a] uppercase tracking-wider">Delivery Address</label>
+<textarea class="w-full rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm p-3" placeholder="Full street address, building, apartment/suite number..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-[#4c669a] uppercase tracking-wider">Payment Method</label>
+<select class="w-full rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm h-10 px-3">
+<option>Cash on Delivery</option>
+<option>Credit Card (Prepaid)</option>
+<option>Bank Transfer</option>
+<option>Mobile Money</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-[#4c669a] uppercase tracking-wider">Order Priority</label>
+<select class="w-full rounded-lg border-[#cfd7e7] dark:bg-slate-800 dark:border-slate-700 focus:border-primary focus:ring-primary text-sm h-10 px-3">
+<option>Standard</option>
+<option>Urgent</option>
+<option>Wholesale</option>
+</select>
+</div>
+</div>
+</div>
+</form>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<script src="App.prod.js"></script>
+</body></html>

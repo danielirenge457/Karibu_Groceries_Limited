@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "KGL_Groceries_Server",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

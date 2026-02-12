@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Sales Management Dashboard - KGL Groceries</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0ebf49",
+                        "background-light": "#f8faf9",
+                        "background-dark": "#0a120c",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-primary {
+            @apply bg-primary hover:bg-primary-dark text-[#102216] px-4 py-2 rounded-lg font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-sm active:scale-95;
+        }
+        .nav-link {
+            @apply text-sm font-semibold text-[#61896f] hover:text-primary transition-colors py-2 px-1 relative;
+        }
+        .nav-link.active {
+            @apply text-primary border-b-2 border-primary;
+        }
+        .form-input {
+            @apply block w-full rounded-lg border-[#dbe6df] shadow-sm focus:border-primary focus:ring focus:ring-primary/20 sm:text-sm;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-[#111813] dark:text-white min-h-screen">
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-[#102216] border-b border-[#dbe6df] dark:border-[#1e3a26] shadow-sm">
+<div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary bg-primary/10 p-1.5 rounded-lg">
+<svg class="size-8" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-[#111813] dark:text-white leading-none">KGL Groceries</h1>
+<span class="text-[10px] text-primary-dark font-bold uppercase tracking-widest">Management System</span>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="nav-link active" href="Dashboard.html">Dashboard</a>
+<a class="nav-link" href="ProcurementRecording.html">Procurement</a>
+</nav>
+<!-- Button to open the form -->
+<button id="openFormBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition">
+  Record New Sales
+</button>
+
+<!-- Hidden Form Container -->
+<div id="saleForm" class="hidden mt-6 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <!-- Cash Sale Section -->
+    <div class="space-y-6">
+      <div class="flex items-center gap-2 pb-2 border-b-2 border-primary w-fit">
+        <span class="material-symbols-outlined text-primary">payments</span>
+        <h3 class="text-lg font-bold text-[#111813] dark:text-white">Cash Sale</h3>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Client Full Name</label>
+          <input class="form-input" placeholder="e.g. John Doe" type="text">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Phone Number</label>
+          <input class="form-input" placeholder="+256 700 000 000" type="tel">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Payment Method</label>
+          <select class="form-input">
+            <option>Physical Cash</option>
+            <option>Mobile Money (MTN)</option>
+            <option>Mobile Money (Airtel)</option>
+            <option>Bank Transfer</option>
+          </select>
+        </div>
+        <button class="w-full btn-primary mt-4 py-3">Confirm Cash Sale</button>
+      </div>
+    </div>
+
+    <!-- Credit Sale Section -->
+    <div class="space-y-6">
+      <div class="flex items-center gap-2 pb-2 border-b-2 border-orange-400 w-fit">
+        <span class="material-symbols-outlined text-orange-400">credit_score</span>
+        <h3 class="text-lg font-bold text-[#111813] dark:text-white">Credit Sale</h3>
+      </div>
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Client Full Name</label>
+            <input class="form-input" placeholder="e.g. Jane Smith" type="text">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Phone Number</label>
+            <input class="form-input" placeholder="+256 ..." type="tel">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">National ID (NIN)</label>
+            <input class="form-input" placeholder="CM000..." type="text">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Email Address</label>
+            <input class="form-input" placeholder="jane@example.com" type="email">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-[#61896f] dark:text-[#a3c2ae] uppercase mb-1.5">Payment Due Date</label>
+            <input class="form-input" type="date">
+          </div>
+        </div>
+        <button class="w-full bg-orange-400 hover:bg-orange-500 text-white px-4 py-3 rounded-lg font-bold text-sm transition-all duration-200 mt-2 shadow-sm active:scale-95">Issue Credit Line</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Search and Profile -->
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 dark:bg-zinc-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search inventory..." type="text">
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto px-6 py-8">
+<div class="flex flex-wrap gap-4 mb-8">
+<div class="flex min-w-[240px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe6df] dark:border-[#1e3a26] bg-white dark:bg-[#102216]">
+<div class="flex items-center justify-between">
+<p class="text-[#61896f] dark:text-[#a3c2ae] text-base font-medium">Today's Total Sales</p>
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<p class="text-[#111813] dark:text-white tracking-tight text-3xl font-bold">UGX 1,240,500</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[#078829] text-sm">trending_up</span>
+<p class="text-[#078829] text-sm font-medium">+12.5% from yesterday</p>
+</div>
+</div>
+<div class="flex min-w-[240px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe6df] dark:border-[#1e3a26] bg-white dark:bg-[#102216]">
+<div class="flex items-center justify-between">
+<p class="text-[#61896f] dark:text-[#a3c2ae] text-base font-medium">Active Credits</p>
+<div class="bg-[#fef3c7] p-2 rounded-lg text-[#f59e0b]">
+<span class="material-symbols-outlined">assignment_late</span>
+</div>
+</div>
+<p class="text-[#111813] dark:text-white tracking-tight text-3xl font-bold">14</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[#f59e0b] text-sm">info</span>
+<p class="text-[#f59e0b] text-sm font-medium">4 due today</p>
+</div>
+</div>
+<div class="flex min-w-[240px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe6df] dark:border-[#1e3a26] bg-white dark:bg-[#102216]">
+<div class="flex items-center justify-between">
+<p class="text-[#61896f] dark:text-[#a3c2ae] text-base font-medium">Inventory Health</p>
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+</div>
+<p class="text-[#111813] dark:text-white tracking-tight text-3xl font-bold">85%</p>
+<div class="w-full bg-[#f0f4f2] dark:bg-[#1e3a26] h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-[#111813] dark:text-white">Live Inventory</h2>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae]">Real-time stock levels and pricing</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#61896f] text-xl">search</span>
+<input class="w-72 bg-white dark:bg-[#102216] border border-[#dbe6df] dark:border-[#1e3a26] rounded-lg pl-10 pr-4 h-10 text-sm focus:ring-primary focus:border-primary" placeholder="Search products..."/>
+</div>
+<button class="flex items-center gap-2 text-sm font-semibold text-primary-dark hover:text-primary transition-colors">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+<div class="bg-white dark:bg-[#102216] rounded-xl border border-[#dbe6df] dark:border-[#1e3a26] overflow-hidden group hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="aspect-square w-full overflow-hidden bg-gray-100">
+<img alt="Matooke bananas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY2GwFRPej7fnHjPW7qw3UpbjV7op7Kt_Fs0h4fZJ2veJUmAU8oYBqvVJ_fQpqO-V2jHBJcFrTH-rXLi_YWhqhW4K6FdeC7v4cdbEpXQqM7w1GACyC0ZjdyuJdR4Bl9z7ez8nQaUuxWZ7s-DFMoOSIgKM1OYh8WTqvj5AY32EkFhcf8yt6xzHq6rFvFPbASSHAwd93BrCqBKykPrjLh5siFAdmC8_k15ft3pOHK_pWCfq8ap-FgcYh6i6arfLyS9ioaFH4uyKXJDw"/>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-[#111813] dark:text-white">Matooke</h3>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae] mb-3">50 Bunches left</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold bg-primary/20 text-[#078829] px-2 py-0.5 rounded-full uppercase tracking-wider">In Stock</span>
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg p-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#102216] rounded-xl border border-[#dbe6df] dark:border-[#1e3a26] overflow-hidden group hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="aspect-square w-full overflow-hidden bg-gray-100">
+<img alt="Ripe tomatoes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Anw6SRn7SIs8PBQ7tl4Ddep6t8C9VqcBL9rARBgabbdnJc_nhmHTpJ_O8DX-Eh87SEOrPXGXOIAbfRC5Z1Radw6C-8qWawYhjhiiJqp-ARix8jUMVIMAiIGC1f-wo-KcZ4ypKr0nhKIwpnu8E_tITtjT4Q3SGLhgh7HEcja0YwikQKXHA9RTLe__lDrRwCcqC9qhlZu3qUsNsC9GZ9ejUmTm6x8GzoOWadNzuI-Zzt_N0pbDYXEHhw6jglnWRN67LsIL1MIXoYw"/>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-[#111813] dark:text-white">Tomatoes</h3>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae] mb-3">12 Boxes left</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold bg-[#fef3c7] text-[#92400e] px-2 py-0.5 rounded-full uppercase tracking-wider">Low Stock</span>
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg p-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#102216] rounded-xl border border-[#dbe6df] dark:border-[#1e3a26] overflow-hidden group hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="aspect-square w-full overflow-hidden bg-gray-100">
+<img alt="Red onions" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClSUKwMiimOsetJdYDDq1-p-0k17Dr6XfBPvkuf59D6xnVghiuKxom5AJXJFL-TjoiwEeW6DW3FclIb-ebqMDJKx8UOJ8gjN1Iyi9MTk99_e8fvKBEpaai94PWRqs0HPp5iJUZ6ehE_i4GH_HcAPSCpEQy8KHYaHt7lWgUjG76iEDxYyApxkkX8wP4pT62lEkvui1y9U4JaUH02oVlz9R1I1FJP89RSu7-d4PT0oKIr9hN4V0k9vEpgTOTaOY6YG8W_HGAewgzWiw"/>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-[#111813] dark:text-white">Red Onions</h3>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae] mb-3">25 Bags left</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold bg-primary/20 text-[#078829] px-2 py-0.5 rounded-full uppercase tracking-wider">In Stock</span>
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg p-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#102216] rounded-xl border border-[#dbe6df] dark:border-[#1e3a26] overflow-hidden group hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="aspect-square w-full overflow-hidden bg-gray-100">
+<img alt="Green peppers" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWMCRKFcQNi7smWu97Crktj6vXvlN_Ne6fQ-jHqq55v6wcqJjPJXT9pr-8kVM-EsVUWL9qLp4umD5Q1w7I0-DeOVcAxsd2frzcUQAacupvwxZxEkS5xiyshr8tOgKXm5J-fROy1IrwoK6VNesZ4EAxRYvRbsbrsmWTIZYPoobAqR2Qu-moi1qwmuTUHDp9GpxvmqG3WE5Aa6_QPYL0iD-34I6imUPWUb-RrZYS_w9onnN2DXzhAzRBTWb8KtI-10b9TcX6IvCrVRo"/>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-[#111813] dark:text-white">Green Peppers</h3>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae] mb-3">18 Crates left</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold bg-primary/20 text-[#078829] px-2 py-0.5 rounded-full uppercase tracking-wider">In Stock</span>
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg p-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#102216] rounded-xl border border-[#dbe6df] dark:border-[#1e3a26] overflow-hidden group hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="aspect-square w-full overflow-hidden bg-gray-100">
+<img alt="Irish potatoes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs4YIdmUQpSZrXYQ2XI8MoJhuGt8bCWmEkyDtOUKptk9hAL3-usSYmjqSm9xR4N1uCoS9PGIouO4G6mpWu3C4BoeK6Ys7xlQY_REebF2J_ibxVVdZWuYh_6hasYEXZpIeLO5AVOJqAQn138KBMT_ONe7a1-Lkm0TYjWpPOtUas0jwaTCTtOCtNllS5r7gIE_1RwRMKbd7DwFeAQ8tO_QUTuy3fbsDlBM7SyWqMOKzbBksZFhodlO5i9Tjet8SN_t64INbf5sgP1Po"/>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-[#111813] dark:text-white">Irish Potatoes</h3>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae] mb-3">40 Sacks left</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold bg-primary/20 text-[#078829] px-2 py-0.5 rounded-full uppercase tracking-wider">In Stock</span>
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg p-1.5 transition-colors">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-[#111813] dark:text-white">Recent Sales</h2>
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae]">Comprehensive transaction history</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-white dark:bg-[#102216] border border-[#dbe6df] dark:border-[#1e3a26] px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                </button>
+<button class="bg-white dark:bg-[#102216] border border-[#dbe6df] dark:border-[#1e3a26] px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Export
+                </button>
+</div>
+</div>
+<div class="bg-white dark:bg-[#102216] border border-[#dbe6df] dark:border-[#1e3a26] rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-gray-50 dark:bg-[#1e3a26] text-[#61896f] dark:text-[#a3c2ae] text-[10px] font-bold uppercase tracking-widest border-b border-[#dbe6df] dark:border-[#1e3a26]">
+<tr>
+<th class="px-6 py-4">Transaction ID</th>
+<th class="px-6 py-4">Product</th>
+<th class="px-6 py-4">Client Name</th>
+<th class="px-6 py-4 text-center">Type</th>
+<th class="px-6 py-4">Agent</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Date &amp; Time</th>
+<th class="px-6 py-4">Total</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe6df] dark:divide-[#1e3a26]">
+<tr class="hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold">#TXN-8842</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-lg overflow-hidden flex-shrink-0 border border-gray-100">
+<img alt="Product thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB571JhJsYaJgPU7Hs5RtlpwHeoEzi-RVRwMN0PZwPpEuWoLGjcAEyB4PcZMrJ4hm0z9HfyTGz2m2qNwZ_j0SxGBGSqcWXQ7c9BjhEa_RgbZg5ZhMtTwYPxgkY1H8wGTx0XgiaMqhipeAU2upC4YkGYQ54ZqDmxKQbrJ3NLyDrtvR4KU1-1liIey7QL6msrR0wgF8b1Y9ffriYt6c3FF0zmw94kzgGiyZXSa2ytI6G0Or6Yi1Ut-hvvCR3GaqEvr_kifRQJbOnCiC8"/>
+</div>
+<span class="text-sm font-medium">Matooke (5 Bunches)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Sarah Namukasa</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-primary text-xl" title="Cash">payments</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-7 rounded-full border border-primary/30 overflow-hidden bg-gray-100">
+<img alt="Agent" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKHylMtGggZnOLPkMZVMEI4aNL0Z2AANjvuXa5O7RjeDt2a4dPT1cbr3n7RqOryZCIe3Ayy0xGvcWE_WulebCRPIBgh7AahadarT_XSlFZu1uE6lr0cYId_Y-T0W-sPGmB3n_9GFUjeyzBnbICJhQsq5X7IDPhU_v5HCSH7bEYeqwd8lyZwNYEO1CKvKNMw7fL3XCFxnR6OTy_v-iYzZhPJTIcAi603WIk2lohTn8Mh4cxtOXKkGo9OIdY6mdsfRuJUg4id5v-Nas"/>
+</div>
+<span class="text-xs font-medium">Ivan Mulago</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700">
+                                    Completed
+                                </span>
+</td>
+<td class="px-6 py-4 text-xs text-[#61896f] font-medium">Today, 10:45 AM</td>
+<td class="px-6 py-4 text-sm font-bold">UGX 120,000</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-[#61896f] hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold">#TXN-8839</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-lg overflow-hidden flex-shrink-0 border border-gray-100">
+<img alt="Product thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIxdv0uVQ4FOlSt6m8tKOHQdTPMbaFmJJSXacEAgnxT7fyn2z2483NV2t8oQtCBCuLhdUMWYshKiqWBknWPbjIPiS83JZs3UdNq-gXFSXsuZHBrcC51IQ-aV1A72CmBkMWqhKBA6pAjA1UM93HydHABuaZ_QM9N_XjfpA6gbdTHRHEubjoFghkA77IBpF1BS_dEA4Dt9KeP7LrDtP1UnNfrGxkUCWNksIGKlgngzLPBfvYOzJvkvDASobQegD2RCOeEJDyJLPMgpw"/>
+</div>
+<span class="text-sm font-medium">Tomatoes (2 Boxes)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Joseph Okello</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-orange-400 text-xl" title="Credit">credit_score</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-7 rounded-full border border-primary/30 overflow-hidden bg-gray-100">
+<img alt="Agent" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKHylMtGggZnOLPkMZVMEI4aNL0Z2AANjvuXa5O7RjeDt2a4dPT1cbr3n7RqOryZCIe3Ayy0xGvcWE_WulebCRPIBgh7AahadarT_XSlFZu1uE6lr0cYId_Y-T0W-sPGmB3n_9GFUjeyzBnbICJhQsq5X7IDPhU_v5HCSH7bEYeqwd8lyZwNYEO1CKvKNMw7fL3XCFxnR6OTy_v-iYzZhPJTIcAi603WIk2lohTn8Mh4cxtOXKkGo9OIdY6mdsfRuJUg4id5v-Nas"/>
+</div>
+<span class="text-xs font-medium">Sarah Katushabe</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-orange-100 text-orange-700">
+                                    Pending
+                                </span>
+</td>
+<td class="px-6 py-4 text-xs text-[#61896f] font-medium">Today, 09:30 AM</td>
+<td class="px-6 py-4 text-sm font-bold">UGX 45,000</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-[#61896f] hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-[#dbe6df] dark:border-[#1e3a26] bg-gray-50/50 dark:bg-black/20 flex items-center justify-between">
+<p class="text-sm text-[#61896f] dark:text-[#a3c2ae]">Showing <span class="font-bold text-[#111813]">2</span> of 128 transactions</p>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 border border-[#dbe6df] dark:border-[#1e3a26] rounded-lg text-xs font-bold bg-white dark:bg-[#102216] hover:bg-gray-50 transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-4 py-1.5 border border-[#dbe6df] dark:border-[#1e3a26] rounded-lg text-xs font-bold bg-white dark:bg-[#102216] hover:bg-gray-50 transition-colors">Next</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="mt-20 py-12 border-t border-[#dbe6df] dark:border-[#1e3a26] bg-white dark:bg-[#102216]">
+<div class="max-w-[1400px] mx-auto px-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+<div class="flex items-center gap-3">
+<div class="text-primary/40">
+<svg class="size-6" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736L24 7L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+</svg>
+</div>
+<p class="text-sm font-bold text-[#61896f] dark:text-[#a3c2ae]">KGL Groceries LTD</p>
+</div>
+<div class="flex items-center gap-8">
+<a class="text-xs font-bold text-[#61896f] hover:text-primary uppercase tracking-widest transition-colors" href="Help_Center.html">Help Center</a>
+<a class="text-xs font-bold text-[#61896f] hover:text-primary uppercase tracking-widest transition-colors" href="AboutUs.html">About Us</a>
+<a class="text-xs font-bold text-[#61896f] hover:text-primary uppercase tracking-widest transition-colors" href="privacy.html">Privacy</a>
+</div>
+</div>
+<p class="text-center text-xs text-[#61896f]/60 dark:text-[#a3c2ae]/40">© 2024 KGL Groceries LTD. All rights reserved. Platform for authorized sales agents only.</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>

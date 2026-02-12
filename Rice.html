@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rice Inventory - KGL Groceries LTD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d452",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800">
+<div class="max-w-[1280px] mx-auto px-4 md:px-8">
+<div class="flex h-16 items-center justify-between">
+<!-- Logo and Nav Links -->
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">eco</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">KGL Groceries <span class="text-primary">LTD</span></h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors" href="Sales.html">Sales Agent</a>
+</nav>
+</div>
+<!-- Search and Profile -->
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 dark:bg-zinc-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search inventory..." type="text">
+</div>
+<div class="text-right">
+  <p id="userName" class="text-xs font-bold">Loading...</p>
+  <p id="userRole" class="text-[10px] text-gray-500">Loading...</p>
+</div>
+
+<div id="userAvatar"
+     class="size-10 rounded-full border-2 border-primary bg-center bg-cover"
+     data-alt="User profile photo">
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-4 md:px-8 py-8">
+<!-- Page Heading & Actions -->
+<nav class="flex flex-wrap gap-2 mb-4">
+<a class="text-[#4c9a66] text-sm font-medium hover:underline" href="Agent_Sales_Terminal.html">Sales Terminal</a>
+<span class="text-[#4c9a66] text-sm font-medium">/</span>
+<span class="text-[#0d1b12] dark:text-white text-sm font-bold">Rice Varieties</span>
+</nav>
+<div class="flex flex-wrap justify-between items-end gap-6 mb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-[#0d1b12] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Rice Inventory Management</h1>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+<!-- Basmati -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Premium Basmati rice grains in a burlap sack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY4Ts8k9TD3s8Sjaap1oZ15TfKg2zMC6mF8h7BDvCwsdlI6qj0dAe-QLrQx8siPE64DcmpKEmRFPtaNsZW1pNChaRkH4huEG8XIID0UEvxx0zdFvLAOygjw0OgHcDWuXV1LR1Zp2gnEIU89QgAU6-l7hNLY3iOmRozAneG4al5NuSXMac2724yDEK4Tm4it40xfITjv-FbENp6JshG_vgJ-wycTi0y2ZJLejVH-5KIwK9buZTG4eHqBAslmSPbcWm9KoMxBNYNQWE"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-primary text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Premium</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Basmati Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">450 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 120,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Jasmine -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High quality Jasmine rice close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqarD-5NIqthOHLxO43zKRaygX4TNfwOBfLvwZGSDnQcdhGEPenE0VpIxaDAwro--5t42Y-jRqDKLIWhvjQZG40IZwPlEgGRJH0N0wmIQ-jFPkFNQIYogAMItWnko88XEzY2dNEf4dnPXkJ1F6hiS0vAM0wfD2amwHFqkcZie3pH19hz7OSIj2EdDBdrOc-OR2nSYz3x_nFzgzYbiAJAsqhgvdDZgxY0Gmka9cGLumWJRFn89za0ghDyMxTitEwbU2_i8uUS94z_U"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade A</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Jasmine Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">320 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 50%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 115,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Long Grain -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Long grain white rice texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUL6uUFnYGDCo0RE9nO36rV5GvZSV62skAUBeQQXDdI_OlRkSHI9aSUKu-oISqBeS92yF1RUEdvcrxfGIVJmIGDV6KztIE1T5LrhMPlKVpvvGrbf4TkKjeTWuZWfmdRsHn5PGXDpywYThf_MLiPt-xSHJafKPSHrDzSOeStQ-mVAvp1y0JUjgQfDsRX5jYprm4YOqBblLdECP_bi2DV6Rt7-G-Hm4sPSX8LKf9VKctQ7-0ul-43c3iQlB5-yW221jrm-in-5NKeCA"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade A</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Long Grain Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">800 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 95,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Brown Rice -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Healthy organic brown rice bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwLzAu4Myy1sZxOjdrRtv4MvGVXIRifnnvGZ_aMHTNMb1JstPbgMsZpRHB8uRIdnfB60R3eOX4wt2Zjq0nhT9hEa9N710NwzbZkoDo5F-jVStux7xSaka53bxNBiVAOlkploPbnYHQ6i3Ksj3e9L1EZXPlAI5EYUJFCyN1nWOQvOcNf8ioaUlV6xMqHoVY6JQIYeUINlPG9CucInkmGkW7JHo5PHoZ18STD2Y0OsOCz-m1LagNfs8wQSkw7JoJXfJ_WiaEgHRNDwY"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-primary text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Premium</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Brown Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">210 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 35%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 130,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Arborio Rice -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Short grain Arborio rice for risotto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSHMywWM4cp1TVSqYfrDggnHqPbP64TDIXj-3Eyvl-iucJCwYQWxTjzNrSdIV0dl4SyNO_HKHlOMsMtmNXBHnMVYL9HEIC5fVWUiiloAdXYD5rVB---xDrImiJOkjoAOYNNn_ApgIz3AR_nU_Ku2FC6TCNM02457tiPMsl4XjWuHOWNdoWG-0Xj4oLYi19jlSp3fLq2a1bBLI6jQ8KH1ZwQCvTmeQ87Vvjr7NqoPNnE57O-AJ59hS7ocKLsAG9OQGaez7UofY8lkE"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-slate-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade B</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Arborio Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">150 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 145,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Wild Rice -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dark long wild rice grains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALAXr1Vy5MJ7rLoSZSVJF_k55lM9fQ3Zykwp301cW5DGgLEo4AUaXJk-oxmK_qrNmLfh5HQ34MkZZncFUIYRg0-GQPUal9Y6ktuiZxc0pexZRiImDT2mJjlSpoIx_Znx1wU2D5H_D810nzqqZBSkDvLQ39GB4b8Sza6vK4yKJQJWcfiDxszDCerlIzbwqgKy4D0Bt9IARZQoQZG3DD6EkMoAnnOxfqbHvl_ebmSrkcsRzL25Del8blsBQdA7FH1IMuN0Nsp6LpcG0"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-primary text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Premium</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Wild Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">90 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-red-500 h-1.5 rounded-full" style="width: 15%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 210,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Black Rice -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Black forbidden rice grains texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9zhOR0q24_uv5koxOsIMQJHBOfywz1idzcjVmVBbIXHVftz5JszfX5PfgsgSnG4XmucSTX2aRChjCH3H6_PN00OEoC6zcN0zIRfo0rGjE-b4PIdeGySFdKVTXP9xH2zOlyJb638enlVKqdL7c8V2aB66VZtaZOdAObjyUYr1TRmdeqIvFEGlG9XUGbLH8400bCkhHQgsXYhMM65202cUAWRrqjJHNHsyO1fVlUour7zd2PMJ1ogroFZ9kZ57A0yvn4pWrdI-ARss"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade A</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Black Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">120 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 190,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Parboiled -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Parboiled golden rice grains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzOK8PBo9xlWWqGJ8YxdZUOFMheTuI8TzVSI9MwQh5A8ElVF0ep-aSyv7EZxnogj9OI5o6lcIcfWoIrr7ziGLInYrIItRuTTU5Y0sGK9D2JAPkeXovqE4PFOuRB8BlcKseRKOoGBRIgqg-OJtzrnmeRGlKTTOrhehXxFp1fr8GxULIBHcgJyoy1ke4kPzGFfMubXZBer0jurWw0efX8ingQgK8daxy9yEwj9yhuXrGxlr1ablR0VMP9jOmotNPhkK8ypAZPCrQt8A"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-slate-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade B</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Parboiled Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">540 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 105,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Rice -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Glutinous sticky white rice" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOY9j_L1PNL1Lhy_ivnFa_oh4eZZ4yoLSY5dVcIPt-Jxr02qwKO1J-R4dQqF0QDCxP75rXkCnCeKd2N8KL9A8xqEWK0G8Ui4iXHaUOEzRC9hWcIc7VHTQn9ZVwEgDBo-NpockKBQaF3cOA44ljtl5etBn-4PXY6zT_HhgQ3OFdu1vU9jHYPttQTMcZYoWoG8YYsMcyQyI1sZ_TVQJGyEdALOBYVaFSsoxOQSUErxA1jp_M-zktHRUihTt8iarOKkLfCwA_Sf6MqLk"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade A</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Sticky Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">300 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 110,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Red Cargo -->
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 hover:shadow-xl transition-all group">
+<div class="h-40 bg-slate-200 dark:bg-zinc-800 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Red cargo rice grains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6iFsveK4NLs1wTUOlMtUuFrwx-vGTd4EvyLBTpYsxWHtIoDQAh_PCG5cE8_rqLGf3-1uYil03MJIW52hNkRzxUZNF-q9Q7-lZBDP3mGFWFKZYH93uTBK4oXhYb-A9szjJ5u23EKdJkFbYm-KknT2bHblwSFtzhyL3-5HKx4MvCMMaEOpJOmI8sNhK1DucVkbDyHM7JlOH2CjyNOk0U2tFO4Z5W1UcpCDvgTITOqm7YucS611BnwHjYoZiEMEXsUX1JG1nKlsllOY"/>
+<div class="absolute top-3 right-3">
+<span class="px-2.5 py-1 bg-slate-500 text-white text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">Grade B</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Red Cargo Rice</h3>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit_note</span></button>
+</div>
+<div class="space-y-3 mt-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Stock Level</span>
+<span class="font-bold text-slate-900 dark:text-white">180 MT</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 28%"></div>
+</div>
+<div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center">
+<span class="text-xs text-slate-400 font-medium">Price/Ton</span>
+<span class="text-primary font-black">KES 125,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Summary Footer -->
+<div class="mt-12 p-8 bg-[#e7f3eb] dark:bg-white/5 rounded-2xl flex flex-wrap gap-8 justify-around items-center border border-primary/10">
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Total Tonnage</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">7,046 <span class="text-sm font-normal">MT</span></p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">Valuation</p>
+<p class="text-3xl font-black text-[#0d1b12] dark:text-white">UGX 896.4M</p>
+</div>
+<div class="h-12 w-px bg-primary/20 hidden md:block"></div>
+<div class="text-center">
+<p class="text-sm font-medium text-[#4c9a66] uppercase tracking-widest mb-1">A-Grade Ratio</p>
+<p class="text-3xl font-black text-primary">79%</p>
+</div>
+</div>
+</main>
+<footer class="mt-12 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-10">
+<div class="max-w-[1280px] mx-auto px-4 text-center">
+<div class="flex flex-wrap justify-center gap-8 mb-6">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="privacy.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="Help_Center.html">Help Center</a>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="/AboutUs.html">AboutUs</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 KGL Groceries LTD. Registered Grain Dealer. by Daniel Irenge Bashimbe</p>
+</div>
+</footer>
+<script src="App.prod.js"></script>
+</body></html>
